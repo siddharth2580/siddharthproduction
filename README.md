@@ -27,16 +27,6 @@ Siddharth Universe (`SU`) is a personal digital archive and web hub bringing tog
 
 ---
 
-## Education & Training
-
-- **MCA (Computer Science)** — Chandigarh University (`2025 – 2027`, Pursuing)
-- **BCA (Computer Science)** — Vaish College of Engineering, Rohtak, Haryana, India (`2022 – 2025`, Completed)
-- **Class 12th** — A.F.C Sr. Sec. School, Sampla, Rohtak, Haryana, India (`70.8%`)
-- **Class 10th** — A.F.C Sr. Sec. School, Sampla, Rohtak, Haryana, India (`57.2%`)
-- **Coursework:** MERN Full Stack & GenAI Engineering — AccioJob (`Ongoing`)
-
----
-
 ## Connect
 
 - **GitHub:** [https://github.com/siddharth2580](https://github.com/siddharth2580)
