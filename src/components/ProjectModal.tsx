@@ -1,0 +1,289 @@
+import {ArrowUpRight, ShieldCheck, X} from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
+import {useEffect} from 'react';
+import {useLanguage} from '../context/LanguageContext';
+import {UI_COPY, type ProjectItem} from '../data/universeData';
+import {BrowserMockupFrame} from './BrowserMockupFrame';
+
+interface ProjectModalProps {
+  project: ProjectItem | null;
+  onClose: () => void;
+}
+
+export function ProjectModal({project, onClose}: ProjectModalProps) {
+  const {t} = useLanguage();
+
+  useEffect(() => {
+    if (!project) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="project-backdrop"
+          initial={{opacity: 0}}
+          animate={{opacity: 1}}
+          exit={{opacity: 0}}
+          transition={{duration: 0.25, ease: [0.22, 1, 0.36, 1]}}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121214]/78 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-dossier-title"
+          onClick={onClose}
+        >
+          <motion.div
+            key="project-panel"
+            initial={{opacity: 0, y: 12, scale: 0.98}}
+            animate={{opacity: 1, y: 0, scale: 1}}
+            exit={{opacity: 0, y: 8, scale: 0.98}}
+            transition={{duration: 0.35, ease: [0.22, 1, 0.36, 1]}}
+            className="modal-viewport-panel w-full max-w-3xl overflow-y-auto border border-[var(--border-hairline)] bg-[var(--bg-primary)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Bar */}
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-mono-editorial text-xs">
+                <span className="font-medium text-[var(--brand-primary)] tabular-nums">
+                  {project.id}
+                </span>
+                <span className="text-[var(--text-secondary)]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[var(--text-secondary)]">{t(project.category)}</span>
+                <span className="text-[var(--text-secondary)]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[var(--text-secondary)] tabular-nums">
+                  {t(project.status)} · {project.year}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="focus-editorial flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                aria-label="Close Project Dossier"
+              >
+                <X className="h-[18px] w-[18px]" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Lead Preview Visual */}
+            {project.screenshotSrc && project.displayDomain ? (
+              <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 md:p-7">
+                <BrowserMockupFrame
+                  screenshotSrc={project.screenshotSrc}
+                  addressLabel={project.displayDomain}
+                  liveUrl={project.liveUrl}
+                  alt={project.title}
+                  badgeText={t(project.media.badge)}
+                  aspectClass="aspect-[16/9]"
+                />
+              </div>
+            ) : (
+              <div className="relative max-h-[260px] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)]">
+                <img
+                  src={project.media.src}
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="h-[220px] w-full object-cover sm:h-[240px] md:h-[260px]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121214]/65 to-transparent"
+                />
+                {project.media.badge && (
+                  <div className="pointer-events-none absolute bottom-4 left-4 bg-[#121214]/85 px-3 py-1.5 backdrop-blur-xs sm:left-6 md:left-9">
+                    <span className="font-mono-editorial text-[11px] font-medium tracking-[0.08em] text-white">
+                      {t(project.media.badge)}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Dossier Content */}
+            <div className="p-5 sm:p-7 md:p-9">
+              <div>
+                <h2
+                  id="project-dossier-title"
+                  className="font-serif-editorial type-section font-bold text-[var(--text-primary)]"
+                >
+                  {project.title}
+                </h2>
+                {project.tagline && (
+                  <p className="font-serif-editorial mt-1.5 text-base italic text-[var(--brand-primary)]">
+                    {t(project.tagline)}
+                  </p>
+                )}
+              </div>
+
+              <p className="mt-5 text-base leading-relaxed text-[var(--text-primary)]">
+                {t(project.description)}
+              </p>
+
+              {/* Overview */}
+              <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                  {t(UI_COPY.modal.overview)}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {t(project.overview)}
+                </p>
+              </div>
+
+              {/* Structured Flagship Dossier */}
+              {project.dossier && (
+                <>
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.processingModes)}
+                    </h3>
+                    <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {project.dossier.modes.map((mode) => (
+                        <div
+                          key={mode.title.en}
+                          className="border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4"
+                        >
+                          <p className="font-serif-editorial text-lg font-semibold text-[var(--text-primary)]">
+                            {t(mode.title)}
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                            {t(mode.detail)}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-6 sm:grid-cols-2">
+                    <div>
+                      <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                        {t(UI_COPY.modal.byokProviders)}
+                      </h3>
+                      <p className="font-mono-editorial mt-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                        {project.dossier.providers.join(' · ')}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                        {t(UI_COPY.modal.exportFormats)}
+                      </h3>
+                      <p className="font-mono-editorial mt-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                        {project.dossier.exports.join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-7 grid grid-cols-1 gap-6 border-t border-[var(--border-hairline)] pt-6 sm:grid-cols-2">
+                    <div>
+                      <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                        {t(UI_COPY.modal.outputStructure)}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {project.dossier.outputSections.map((s) => t(s)).join(' · ')}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                        {t(UI_COPY.modal.streamingStorage)}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {t(project.dossier.streamingAndStorage)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-7 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-5">
+                    <div className="flex items-start gap-3">
+                      <ShieldCheck
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h3 className="font-mono-editorial text-[11px] font-medium tracking-[0.14em] text-[var(--brand-primary)] uppercase">
+                          {t(UI_COPY.modal.privacyHeading)}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                          {t(project.dossier.privacy)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Key Capabilities */}
+              <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                  {t(UI_COPY.modal.keyCapabilities)}
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {project.highlights.map((point, index) => (
+                    <li
+                      key={point.en}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)]"
+                    >
+                      <span className="font-mono-editorial mt-0.5 text-xs text-[var(--brand-primary)] tabular-nums">
+                        0{index + 1}
+                      </span>
+                      <span>{t(point)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tech Stack */}
+              <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                  {t(UI_COPY.modal.techStack)}
+                </h3>
+                <p className="font-mono-editorial wrap-anywhere mt-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                  {project.stack.join(' · ')}
+                </p>
+              </div>
+
+              {/* Direct External Actions */}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-editorial inline-flex min-h-[44px] items-center gap-2 bg-[var(--brand-primary)] px-6 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
+                  >
+                    <span>{t(UI_COPY.home.openLiveApp)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-editorial inline-flex min-h-[44px] items-center gap-2 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] whitespace-nowrap"
+                  >
+                    <span>{t(UI_COPY.home.githubRepo)}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="focus-editorial inline-flex min-h-[44px] cursor-pointer items-center px-2 font-mono-editorial text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                >
+                  {t(UI_COPY.modal.escClose)}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

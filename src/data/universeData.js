@@ -1,0 +1,1292 @@
+/**
+ * ============================================================================
+ * SIDDHARTH UNIVERSE (SU) — BILINGUAL DATA REGISTRY (EN + ROMAN HINGLISH)
+ * ============================================================================
+ * Single source of truth for:
+ * - Bilingual UI strings & page copy (`en`: English, `hi`: natural Roman Hinglish)
+ * - Active Projects: HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)
+ * - Exact Education & Certifications records with Google Drive links
+ * - Verified Social Links & Multi-country Moments Gallery
+ *
+ * HOW TO ADD THE REAL HINGLISHTUBE SCREENSHOT:
+ * Place your screenshot PNG at `public/images/hinglishtube.png`.
+ * The app automatically loads `/images/hinglishtube.png` inside the editorial
+ * browser frame and falls back cleanly if the file is not yet placed.
+ * ============================================================================
+ */
+
+/**
+ * @typedef {Object} LocalizedText
+ * @property {string} en
+ * @property {string} hi
+ */
+
+/**
+ * @typedef {Object} MediaAsset
+ * @property {string} id
+ * @property {'image' | 'video'} type
+ * @property {string} src
+ * @property {string} [poster]
+ * @property {LocalizedText} title
+ * @property {LocalizedText} caption
+ * @property {string} category
+ * @property {string} country
+ * @property {string} location
+ * @property {string} date
+ * @property {LocalizedText} [badge]
+ */
+
+/**
+ * @typedef {Object} ProjectModeItem
+ * @property {LocalizedText} title
+ * @property {LocalizedText} detail
+ */
+
+/**
+ * @typedef {Object} ProjectDossier
+ * @property {ProjectModeItem[]} modes
+ * @property {LocalizedText[]} outputSections
+ * @property {string[]} providers
+ * @property {string[]} exports
+ * @property {LocalizedText} streamingAndStorage
+ * @property {LocalizedText} privacy
+ */
+
+/**
+ * @typedef {Object} ProjectItem
+ * @property {string} id
+ * @property {boolean} [featured]
+ * @property {LocalizedText} category
+ * @property {string} title
+ * @property {LocalizedText} [tagline]
+ * @property {LocalizedText} description
+ * @property {LocalizedText} overview
+ * @property {string[]} stack
+ * @property {string} year
+ * @property {LocalizedText} status
+ * @property {string} liveUrl
+ * @property {string} githubUrl
+ * @property {string} [screenshotSrc]
+ * @property {string} [displayDomain]
+ * @property {LocalizedText[]} highlights
+ * @property {ProjectDossier} [dossier]
+ * @property {MediaAsset} media
+ */
+
+/**
+ * @typedef {Object} EducationItem
+ * @property {string} id
+ * @property {string} period
+ * @property {LocalizedText} degreeOrProgram
+ * @property {string} institution
+ * @property {LocalizedText} [field]
+ * @property {LocalizedText} [status]
+ * @property {string} [score]
+ * @property {LocalizedText} description
+ */
+
+/**
+ * @typedef {Object} CertificationItem
+ * @property {string} id
+ * @property {LocalizedText} title
+ * @property {string} issuer
+ * @property {LocalizedText} details
+ * @property {string} [credentialId]
+ * @property {string} credentialUrl
+ */
+
+/**
+ * @typedef {Object} TrainingTrack
+ * @property {string} code
+ * @property {LocalizedText} title
+ * @property {string[]} topics
+ */
+
+/**
+ * @typedef {Object} SpecializedTrainingItem
+ * @property {string} id
+ * @property {LocalizedText} program
+ * @property {string} platform
+ * @property {LocalizedText} status
+ * @property {LocalizedText} description
+ * @property {TrainingTrack[]} tracks
+ */
+
+/**
+ * @typedef {Object} MetricCounter
+ * @property {string} id
+ * @property {number} target
+ * @property {string} suffix
+ * @property {LocalizedText} label
+ * @property {LocalizedText} detail
+ */
+
+/**
+ * @typedef {Object} EditorialHighlight
+ * @property {string} id
+ * @property {LocalizedText} kicker
+ * @property {LocalizedText} title
+ * @property {LocalizedText} summary
+ * @property {LocalizedText} ctaLabel
+ * @property {string} to
+ * @property {MediaAsset} media
+ */
+
+/**
+ * @typedef {Object} SplitSpotlight
+ * @property {string} id
+ * @property {LocalizedText} kicker
+ * @property {LocalizedText} title
+ * @property {LocalizedText} description
+ * @property {LocalizedText} ctaLabel
+ * @property {string} to
+ * @property {boolean} mediaFirst
+ * @property {boolean} [useBrowserFrame]
+ * @property {string} [screenshotSrc]
+ * @property {string} [displayDomain]
+ * @property {string} [liveUrl]
+ * @property {MediaAsset} media
+ */
+
+/**
+ * @typedef {Object} UniversePillar
+ * @property {string} index
+ * @property {LocalizedText} title
+ * @property {LocalizedText} detail
+ * @property {string} to
+ * @property {LocalizedText} ctaLabel
+ */
+
+/**
+ * @typedef {Object} FooterLinkItem
+ * @property {LocalizedText} label
+ * @property {string} [to]
+ * @property {string} [href]
+ */
+
+/**
+ * @typedef {Object} SocialLinkItem
+ * @property {'github' | 'instagram' | 'reddit' | 'threads' | 'x'} id
+ * @property {string} label
+ * @property {string} handle
+ * @property {string} href
+ */
+
+/**
+ * GLOBAL UI COPY (EN + ROMAN HINGLISH)
+ */
+export const UI_COPY = {
+  nav: {
+    home: {en: 'Home', hi: 'Home'},
+    projects: {en: 'Projects', hi: 'Projects'},
+    education: {en: 'Education', hi: 'Education'},
+    moments: {en: 'Moments', hi: 'Moments'},
+    about: {en: 'About', hi: 'About'},
+    search: {en: 'Search', hi: 'Search'},
+    light: {en: 'Light', hi: 'Light'},
+    dark: {en: 'Dark', hi: 'Dark'},
+    skipToContent: {en: 'Skip to main content', hi: 'Seedha main content par jaayein'},
+    backToHome: {en: 'Back to Home', hi: 'Home Par Wapas'},
+  },
+  home: {
+    exploreUniverse: {en: 'Explore Universe', hi: 'Universe Explore Karein'},
+    viewPhoto: {en: 'View Photo', hi: 'Photo Dekhein'},
+    overviewKicker: {en: 'Overview', hi: 'Parichay'},
+    aboutCta: {en: 'About Siddharth Universe', hi: 'Siddharth Universe Ke Baare Mein'},
+    highlightsKicker: {
+      en: 'Flagship Showcase & Highlights',
+      hi: 'Flagship Build Aur Highlights',
+    },
+    highlightsTitle: {
+      en: 'Featured Work & Places',
+      hi: 'Featured Kaam Aur Jagah',
+    },
+    allProjectsLink: {en: 'All Active Projects', hi: 'Saare Active Projects'},
+    capabilitiesLabel: {en: 'Capabilities:', hi: 'Features:'},
+    hinglishTubeCapsSummary: {
+      en: 'Short & Long Video Modes · BYOK (Gemini, OpenAI, Anthropic, OpenRouter, Groq) · Live SSE Streaming · Markdown, TXT & PDF Export',
+      hi: 'Short & Long Video Modes · BYOK (Gemini, OpenAI, Anthropic, OpenRouter, Groq) · Live SSE Streaming · Markdown, TXT & PDF Export',
+    },
+    openLiveApp: {en: 'Open Live App', hi: 'Live App Kholein'},
+    readDossier: {en: 'Read Dossier', hi: 'Poori Details'},
+    githubRepo: {en: 'GitHub Repository', hi: 'GitHub Repository'},
+    viewDetails: {en: 'View Details', hi: 'Details Dekhein'},
+    liveSite: {en: 'Live Site', hi: 'Live Site'},
+    github: {en: 'GitHub', hi: 'GitHub'},
+    snapshotSr: {en: 'Site Snapshot', hi: 'Site Snapshot'},
+  },
+  projectsPage: {
+    title: {en: 'Active Builds & Projects', hi: 'Active Builds Aur Projects'},
+    subtitle: {
+      en: 'Shipped web applications and interfaces by Siddharth Sharma, led by HinglishTube (PRJ-02) alongside Startup Landing Page (PRJ-01).',
+      hi: 'Siddharth Sharma dwara banaye gaye live web apps aur interfaces — sabse aage HinglishTube (PRJ-02), saath mein Startup Landing Page (PRJ-01).',
+    },
+    dualModesLabel: {en: 'Dual Processing Modes', hi: 'Do Processing Modes'},
+    dualModesText: {
+      en: 'Short video mode (YouTube link with direct video-capable providers like Google Gemini) & Long video mode (transcript chunking).',
+      hi: 'Short video mode (Google Gemini jaise video-capable providers ke saath seedha YouTube link) aur Long video mode (transcript chunking).',
+    },
+    byokExportsLabel: {en: 'BYOK & Export Formats', hi: 'BYOK Aur Export Formats'},
+    privacyStrong: {en: 'Privacy-first:', hi: 'Privacy-first:'},
+    privacyText: {
+      en: 'No visitor sign-up. API keys are verified before saving and sent per request without server logging or storage; Saved Notes live locally in browser storage with search, filters, and backup/import.',
+      hi: 'Koi sign-up zaroori nahi. API keys save hone se pehle verify hoti hain aur bina server storage ya logging ke har request mein jaati hain; Saved Notes browser ke localStorage mein rehte hain.',
+    },
+    openDossier: {en: 'Open Project Dossier', hi: 'Project Dossier Kholein'},
+    liveUrl: {en: 'Live URL', hi: 'Live URL'},
+    openSlotKicker: {en: 'PRJ-03 · Open Slot', hi: 'PRJ-03 · Agla Slot'},
+    openSlotTitle: {en: 'Room for Upcoming Builds', hi: 'Aane Waale Builds Ke Liye Jagah'},
+    openSlotBody: {
+      en: 'Only live, verified projects are listed here. Future builds will appear in this space as they are completed and published.',
+      hi: 'Yahan sirf live aur completed projects list kiye jaate hain. Naye builds complete aur publish hone par yahan add honge.',
+    },
+    activeCountLabel: {
+      en: '2 Active Builds · PRJ-02 & PRJ-01',
+      hi: '2 Active Builds · PRJ-02 Aur PRJ-01',
+    },
+  },
+  educationPage: {
+    title: {
+      en: 'Education, Training & Certifications',
+      hi: 'Education, Training Aur Certifications',
+    },
+    subtitle: {
+      en: 'Academic record from Secondary schooling through MCA, ongoing MERN Full Stack & GenAI training at AccioJob, and verified course credentials.',
+      hi: 'Secondary schooling se MCA tak ka academic record, AccioJob par chal rahi MERN Full Stack & GenAI training, aur verified course certificates.',
+    },
+    academicKicker: {en: 'Academic Record', hi: 'Academic Record'},
+    academicHeading: {en: 'Degrees & Schooling', hi: 'Degrees Aur Schooling'},
+    trainingKicker: {en: 'Specialized Training', hi: 'Specialized Training'},
+    trainingHeading: {en: 'Structured Coursework', hi: 'Structured Coursework'},
+    curriculumTracksLabel: {en: 'Curriculum Tracks', hi: 'Curriculum Tracks'},
+    scoreLabel: {en: 'Score', hi: 'Percentage'},
+    certsKicker: {en: 'Verified Credentials', hi: 'Verified Credentials'},
+    certsHeading: {en: 'Certifications', hi: 'Certifications'},
+    viewCertificate: {en: 'View Certificate', hi: 'Certificate Dekhein'},
+    issuedBy: {en: 'Issuer', hi: 'Issued By'},
+  },
+  momentsPage: {
+    title: {
+      en: 'Moments & Global Horizons',
+      hi: 'Moments Aur Global Horizons',
+    },
+    subtitle: {
+      en: 'Photographs and looping video clips across Switzerland, Japan, Iceland, Italy, Norway, and New Zealand. Click any frame to expand.',
+      hi: 'Switzerland, Japan, Iceland, Italy, Norway, aur New Zealand ke photos aur looping video clips. Bada dekhne ke liye kisi bhi frame par click karein.',
+    },
+    emptyTitle: {en: 'No moments match this filter yet.', hi: 'Is filter mein abhi koi moment nahi hai.'},
+    emptyBody: {
+      en: 'Select another country or switch back to All to view the full collection.',
+      hi: 'Poora collection dekhne ke liye koi aur country choose karein ya All par wapas jaayein.',
+    },
+    videoClipBadge: {en: 'Video Clip', hi: 'Video Clip'},
+  },
+  aboutPage: {
+    title: {en: 'About Siddharth Universe', hi: 'Siddharth Universe Ke Baare Mein'},
+    overviewKicker: {en: 'Overview', hi: 'Parichay'},
+    stackKicker: {en: 'Verified Skills', hi: 'Verified Skills'},
+    stackHeading: {en: 'Skills & Technical Stack', hi: 'Skills Aur Technical Stack'},
+    stackSubtitle: {
+      en: 'Grounded in live projects (HinglishTube, Startup Landing Page) and ongoing MERN & GenAI coursework.',
+      hi: 'Live projects (HinglishTube, Startup Landing Page) aur ongoing MERN & GenAI coursework mein use hone waale real skills.',
+    },
+    insideKicker: {en: 'Inside the Site', hi: 'Site Ke Andar'},
+    insideHeading: {en: 'What Lives Here', hi: 'Yahan Kya Milega'},
+    viewBuildsLink: {en: 'View Active Builds', hi: 'Active Builds Dekhein'},
+  },
+  modal: {
+    overview: {en: 'Overview', hi: 'Overview'},
+    processingModes: {en: 'Processing Modes', hi: 'Processing Modes'},
+    byokProviders: {
+      en: 'Bring-Your-Own API Key Providers',
+      hi: 'BYOK API Key Providers',
+    },
+    exportFormats: {
+      en: 'Export & Share Formats',
+      hi: 'Export Aur Share Formats',
+    },
+    outputStructure: {
+      en: 'Generated Study Structure',
+      hi: 'Study Notes Structure',
+    },
+    streamingStorage: {
+      en: 'Streaming & Saved Notes',
+      hi: 'Live Streaming Aur Saved Notes',
+    },
+    privacyHeading: {
+      en: 'Privacy & Local Browser Storage',
+      hi: 'Privacy Aur Local Browser Storage',
+    },
+    keyCapabilities: {en: 'Key Capabilities', hi: 'Mukhya Features'},
+    techStack: {en: 'Tech Stack', hi: 'Tech Stack'},
+    escClose: {en: 'Esc to close', hi: 'Band karne ke liye Esc'},
+    fullscreen: {en: 'Fullscreen', hi: 'Fullscreen'},
+    play: {en: 'Play', hi: 'Play'},
+    pause: {en: 'Pause', hi: 'Pause'},
+    mute: {en: 'Mute', hi: 'Mute'},
+    unmute: {en: 'Unmute', hi: 'Unmute'},
+  },
+  search: {
+    placeholder: {
+      en: 'Search projects, education, certificates, moments, or socials...',
+      hi: 'Projects, education, certificates, moments, ya socials khojein...',
+    },
+    empty: {en: 'No matching records found for', hi: 'Koi matching result nahi mila:'},
+    navHint: {en: '↑↓ Navigate · Enter Open', hi: '↑↓ Chunein · Enter Kholein'},
+    escHint: {en: 'Esc Close', hi: 'Esc Band Karein'},
+    switchLight: {en: 'Switch to Light Mode', hi: 'Light Mode On Karein'},
+    switchDark: {en: 'Switch to Dark Mode', hi: 'Dark Mode On Karein'},
+    toggleThemeDetail: {en: 'Toggle editorial theme', hi: 'Light ya Dark theme badlein'},
+    switchLangLabel: {en: 'Switch to Roman Hinglish (HI)', hi: 'Switch to English (EN)'},
+    switchLangDetail: {en: 'Translate full site instantly', hi: 'Poori website ki bhasha badlein'},
+  },
+  footer: {
+    explore: {en: 'Explore', hi: 'Explore'},
+    ecosystem: {en: 'Projects & Ecosystem', hi: 'Projects Aur Ecosystem'},
+    connect: {en: 'Connect', hi: 'Connect'},
+  },
+};
+
+/**
+ * VERIFIED SOCIAL & CONNECT LINKS
+ * @type {SocialLinkItem[]}
+ */
+export const SOCIAL_LINKS = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    handle: 'siddharth2580',
+    href: 'https://github.com/siddharth2580',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@thesiddharth.in',
+    href: 'https://www.instagram.com/thesiddharth.in/',
+  },
+  {
+    id: 'reddit',
+    label: 'Reddit',
+    handle: 'u/siddharthsharma01',
+    href: 'https://www.reddit.com/user/siddharthsharma01/',
+  },
+  {
+    id: 'threads',
+    label: 'Threads',
+    handle: '@thesiddharth.in',
+    href: 'https://www.threads.com/@thesiddharth.in',
+  },
+  {
+    id: 'x',
+    label: 'X (Twitter)',
+    handle: '@siddharth_in',
+    href: 'https://x.com/siddharth_in',
+  },
+];
+
+export const UNIVERSE_IDENTITY = {
+  monogram: 'SU',
+  brandName: 'SIDDHARTH UNIVERSE',
+  coordinates: {
+    en: 'SIDDHARTH UNIVERSE · PROJECTS · MILESTONES · JOURNEYS',
+    hi: 'SIDDHARTH UNIVERSE · PROJECTS · MILESTONES · JOURNEYS',
+  },
+  heroKicker: {
+    en: 'Projects · Milestones · Journeys',
+    hi: 'Projects · Milestones · Journeys',
+  },
+  heroHeadline: 'SIDDHARTH UNIVERSE',
+  heroSubtitle: {
+    en: 'Projects, milestones, and journeys across the world.',
+    hi: 'Projects, education milestones, aur duniya bhar ke journeys ek saath.',
+  },
+  missionStatement: {
+    en: 'A personal hub bringing together active web builds—led by HinglishTube—academic milestones, and visual moments captured across different places.',
+    hi: 'Ek personal hub jahan active web builds—HinglishTube ke saath—education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
+  },
+  pullQuote: {
+    en: '“Build things that work cleanly, keep exploring new places, and let the work speak for itself.”',
+    hi: '“Aisi cheezein banao jo cleanly kaam karein, nayi jagahon ko explore karte raho, aur kaam ko khud bolne do.”',
+  },
+  pullQuoteAuthor: 'SIDDHARTH UNIVERSE',
+  githubHandle: 'siddharth2580',
+  githubUrl: 'https://github.com/siddharth2580',
+  copyrightYear: 2026,
+};
+
+/**
+ * HERO FULL-BLEED VISUAL
+ * @type {MediaAsset}
+ */
+export const HERO_FEATURED_MEDIA = {
+  id: 'hero-banner',
+  type: 'image',
+  src: '/src/assets/images/swiss_alpine_sunshine_1796113538812.jpg',
+  title: {
+    en: 'Alpine Lake & Morning Peaks',
+    hi: 'Alpine Lake Aur Subah Ki Pahadiyan',
+  },
+  caption: {
+    en: 'Clear mountain water, snow-dusted summits, and open alpine air in Switzerland.',
+    hi: 'Switzerland ka saaf pahadi paani, barf se dhaki chotiyan, aur khuli subah ki hawa.',
+  },
+  category: 'Switzerland',
+  country: 'Switzerland',
+  location: 'Swiss Alps, Switzerland',
+  date: '2026',
+};
+
+/**
+ * SUPPORTING EDITORIAL HIGHLIGHTS (Home Section 03)
+ * @type {EditorialHighlight[]}
+ */
+export const EDITORIAL_HIGHLIGHTS = [
+  {
+    id: 'hl-education',
+    kicker: {en: 'Education & Credentials', hi: 'Education Aur Certificates'},
+    title: {
+      en: 'MCA, BCA, AccioJob & Certificates',
+      hi: 'MCA, BCA, AccioJob Aur Certificates',
+    },
+    summary: {
+      en: 'MCA at Chandigarh University, BCA at Vaish College of Engineering, ongoing AccioJob MERN + GenAI training, and verified Outskill & Udemy credentials.',
+      hi: 'Chandigarh University mein MCA, Vaish College of Engineering se BCA, AccioJob MERN + GenAI training, aur verified Outskill va Udemy certificates.',
+    },
+    ctaLabel: {en: 'View Education & Training', hi: 'Education Aur Training Dekhein'},
+    to: '/education',
+    media: {
+      id: 'hl-edu-img',
+      type: 'image',
+      src: '/src/assets/images/campus_library_sunlight_1796112952811.jpg',
+      title: {
+        en: 'Afternoon Sun Along the Colonnade',
+        hi: 'Campus Colonnade Mein Dopahar Ki Dhoop',
+      },
+      caption: {
+        en: 'Quiet campus walkways and study hours between sessions.',
+        hi: 'Lectures aur study sessions ke beech ka shaant campus walkway.',
+      },
+      category: 'Education',
+      country: 'Campus',
+      location: 'Academic Record',
+      date: '2025',
+    },
+  },
+  {
+    id: 'hl-moments',
+    kicker: {en: 'Global Horizons', hi: 'Global Horizons'},
+    title: {
+      en: 'Switzerland, Japan, Iceland & Beyond',
+      hi: 'Switzerland, Japan, Iceland Aur Aage',
+    },
+    summary: {
+      en: 'Photographs and looping video clips spanning six countries—from Kyoto lanes to Norwegian fjords.',
+      hi: 'Chheh deshon ki photography aur looping video clips—Kyoto ki galiyon se lekar Norway ke fjords tak.',
+    },
+    ctaLabel: {en: 'Open Moments Gallery', hi: 'Moments Gallery Kholein'},
+    to: '/moments',
+    media: {
+      id: 'hl-mom-img',
+      type: 'image',
+      src: '/src/assets/images/japan_kyoto_street_1797072401972.jpg',
+      title: {
+        en: 'Twilight Lane in Kyoto',
+        hi: 'Kyoto Ki Shaam Ki Gali',
+      },
+      caption: {
+        en: 'Warm lantern glow reflecting across rain-washed stone streets at dusk.',
+        hi: 'Shaam ke waqt barish se bheegi patthar ki sadak par lantern ki roshni.',
+      },
+      category: 'Japan',
+      country: 'Japan',
+      location: 'Kyoto, Japan',
+      date: '2026',
+    },
+  },
+];
+
+/**
+ * GROUNDED METRIC COUNTERS (Home Section 04)
+ * @type {MetricCounter[]}
+ */
+export const IMPACT_COUNTERS = [
+  {
+    id: 'cnt-projects',
+    target: 2,
+    suffix: '',
+    label: {en: 'Active Builds', hi: 'Active Builds'},
+    detail: {
+      en: 'HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)',
+      hi: 'HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)',
+    },
+  },
+  {
+    id: 'cnt-certs',
+    target: 2,
+    suffix: '',
+    label: {en: 'Verified Certificates', hi: 'Verified Certificates'},
+    detail: {
+      en: 'Outskill Generative AI & Udemy 97-Hour Web Development',
+      hi: 'Outskill Generative AI aur Udemy 97-Hour Web Development',
+    },
+  },
+  {
+    id: 'cnt-countries',
+    target: 6,
+    suffix: '',
+    label: {en: 'Countries Featured', hi: 'Countries Featured'},
+    detail: {
+      en: 'Switzerland, Japan, Iceland, Italy, Norway & New Zealand',
+      hi: 'Switzerland, Japan, Iceland, Italy, Norway aur New Zealand',
+    },
+  },
+  {
+    id: 'cnt-moments',
+    target: 10,
+    suffix: '',
+    label: {en: 'Visual Moments', hi: 'Visual Moments'},
+    detail: {
+      en: 'Curated photographs and playable looping video clips',
+      hi: 'Selected photographs aur playable looping video clips',
+    },
+  },
+];
+
+/**
+ * ALTERNATING 50/50 SPLIT SPOTLIGHTS (Home Section 05)
+ * @type {SplitSpotlight[]}
+ */
+export const SPLIT_SPOTLIGHTS = [
+  {
+    id: 'split-builds',
+    kicker: {en: '01 · ACTIVE BUILDS', hi: '01 · ACTIVE BUILDS'},
+    title: {
+      en: 'HinglishTube & Web Interfaces',
+      hi: 'HinglishTube Aur Web Interfaces',
+    },
+    description: {
+      en: 'Led by HinglishTube (PRJ-02)—turning YouTube videos and transcripts into structured study notes in Roman Hinglish or English—alongside Startup Landing Page (PRJ-01).',
+      hi: 'Sabse aage hai HinglishTube (PRJ-02)—jo YouTube videos aur transcripts ko Roman Hinglish ya English study notes mein badalta hai—saath mein Startup Landing Page (PRJ-01).',
+    },
+    ctaLabel: {en: 'Explore Projects', hi: 'Projects Dekhein'},
+    to: '/projects',
+    mediaFirst: true,
+    useBrowserFrame: true,
+    screenshotSrc: '/images/hinglishtube.png',
+    displayDomain: 'hinglishtube.vercel.app',
+    liveUrl: 'https://hinglishtube.vercel.app',
+    media: {
+      id: 'split-builds-media',
+      type: 'image',
+      src: '/images/hinglishtube.png',
+      title: {
+        en: 'HinglishTube — Flagship Study Notes App',
+        hi: 'HinglishTube — Flagship Study Notes App',
+      },
+      caption: {
+        en: 'Structured study notes, timestamped key points, and clean reading typography in HinglishTube (PRJ-02).',
+        hi: 'HinglishTube (PRJ-02) mein structured study notes, timestamped points aur saaf reading layout.',
+      },
+      category: 'Flagship Build',
+      country: 'Siddharth Productions',
+      location: 'hinglishtube.vercel.app',
+      date: '2026',
+      badge: {en: 'PRJ-02 · HinglishTube Live', hi: 'PRJ-02 · HinglishTube Live'},
+    },
+  },
+  {
+    id: 'split-horizons',
+    kicker: {en: '02 · GLOBAL HORIZONS', hi: '02 · GLOBAL HORIZONS'},
+    title: {
+      en: 'Landscapes, Cities & Perspectives',
+      hi: 'Landscapes, Shehar Aur Nazariye',
+    },
+    description: {
+      en: 'A visual collection spanning alpine peaks, coastal cliffs, modern skylines, and quiet roads across different countries.',
+      hi: 'Alag-alag deshon ke pahad, samundari kinare, shehron ke nazare, aur shaant sadkon ka ek visual collection.',
+    },
+    ctaLabel: {en: 'Explore Moments', hi: 'Moments Dekhein'},
+    to: '/moments',
+    mediaFirst: false,
+    media: {
+      id: 'split-horizons-media',
+      type: 'image',
+      src: '/src/assets/images/italy_dolomites_peaks_1797072401696.jpg',
+      title: {
+        en: 'Dolomites Morning Pass',
+        hi: 'Dolomites Ki Subah Ki Sadak',
+      },
+      caption: {
+        en: 'Limestone peaks rising above green meadows and winding roads in Northern Italy.',
+        hi: 'Northern Italy ke hare maidanon aur ghumavdaar sadak ke upar khade limestone pahad.',
+      },
+      category: 'Italy',
+      country: 'Italy',
+      location: 'Dolomites, Italy',
+      date: '2026',
+    },
+  },
+];
+
+/**
+ * ACTIVE PROJECTS REGISTRY
+ * HinglishTube (PRJ-02) loads `/images/hinglishtube.png` inside BrowserMockupFrame.
+ * Place your PNG screenshot in `public/images/hinglishtube.png` anytime.
+ * @type {ProjectItem[]}
+ */
+export const PROJECTS = [
+  {
+    id: 'PRJ-02',
+    featured: true,
+    category: {en: 'Flagship Build', hi: 'Flagship Build'},
+    title: 'HinglishTube',
+    tagline: {
+      en: 'A product of Siddharth Productions, built by Siddharth Sharma.',
+      hi: 'Siddharth Productions ka ek product, Siddharth Sharma dwara banaya gaya.',
+    },
+    description: {
+      en: 'Turn YouTube videos and transcripts into structured study notes in natural Roman Hinglish or clear professional English—generating a concise summary, timestamped important notes, key takeaways, and explained key terms.',
+      hi: 'YouTube videos aur transcripts ko natural Roman Hinglish ya clear professional English mein structured study notes mein badlein—jisme concise summary, timestamped important notes, key takeaways, aur explained key terms milte hain.',
+    },
+    overview: {
+      en: 'HinglishTube transforms YouTube links and extended transcripts into well-structured study notes in natural Roman Hinglish or clear professional English. Built with live Server-Sent Events streaming, resilient rate-limit recovery, bring-your-own API keys across five major AI providers, browser-local note management, and multi-format export—with no visitor sign-up required.',
+      hi: 'HinglishTube kisi bhi YouTube link ya lambe transcript ko saaf, structured study notes mein badal deta hai—chahe natural Roman Hinglish mein ho ya professional English mein. Isme live SSE streaming, rate-limit auto-resume, paanch AI providers ke liye BYOK support, browser-local Saved Notes, aur multiple export formats bina kisi sign-up ke milte hain.',
+    },
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS v4',
+      'Node.js',
+      'Express',
+      'Bun',
+      'jsPDF',
+    ],
+    year: '2026',
+    status: {en: 'Live', hi: 'Live'},
+    liveUrl: 'https://hinglishtube.vercel.app',
+    githubUrl: 'https://github.com/siddharth2580/hinglishtube',
+    screenshotSrc: '/images/hinglishtube.png',
+    displayDomain: 'hinglishtube.vercel.app',
+    highlights: [
+      {
+        en: 'Short video mode (YouTube link with direct video-capable providers such as Google Gemini) and Long video mode (transcript chunking across supported providers).',
+        hi: 'Short video mode (Google Gemini jaise direct video-capable providers ke saath YouTube link) aur Long video mode (supported providers par transcript chunking).',
+      },
+      {
+        en: 'Bring-your-own API key (Google Gemini, OpenAI, Anthropic, OpenRouter, Groq) verified before saving and sent per request without logging or server storage.',
+        hi: 'Apni API key use karein (Google Gemini, OpenAI, Anthropic, OpenRouter, Groq)—save hone se pehle verify hoti hai aur bina logging ya server storage ke har request ke saath jaati hai.',
+      },
+      {
+        en: 'Live SSE streaming with Stop, Resume, and auto-resume on rate limits, paired with localStorage Saved Notes supporting search, filters, and backup/import.',
+        hi: 'Live SSE streaming jisme Stop, Resume, aur rate-limit par auto-resume milta hai, saath mein localStorage Saved Notes with search, filters aur backup/import.',
+      },
+      {
+        en: 'Export finished study notes to Markdown, TXT, PDF (jsPDF), clipboard, or Web Share.',
+        hi: 'Taiyaar study notes ko Markdown, TXT, PDF (jsPDF), clipboard, ya Web Share mein export karein.',
+      },
+    ],
+    dossier: {
+      modes: [
+        {
+          title: {en: 'Short Video Mode', hi: 'Short Video Mode'},
+          detail: {
+            en: 'Paste a YouTube link directly with video-capable providers such as Google Gemini for rapid note generation.',
+            hi: 'Tez note generation ke liye Google Gemini jaise video-capable providers ke saath seedha YouTube link paste karein.',
+          },
+        },
+        {
+          title: {en: 'Long Video Mode', hi: 'Long Video Mode'},
+          detail: {
+            en: 'Handles longer lectures and deep dives via structured transcript chunking across supported providers.',
+            hi: 'Lambe lectures aur deep dives ko supported providers par structured transcript chunking ke zariye process karta hai.',
+          },
+        },
+      ],
+      outputSections: [
+        {en: 'Concise Summary', hi: 'Concise Summary'},
+        {en: 'Timestamped Important Notes', hi: 'Timestamped Important Notes'},
+        {en: 'Key Takeaways', hi: 'Key Takeaways'},
+        {en: 'Explained Key Terms', hi: 'Explained Key Terms'},
+      ],
+      providers: ['Google Gemini', 'OpenAI', 'Anthropic', 'OpenRouter', 'Groq'],
+      exports: ['Markdown', 'TXT', 'PDF (jsPDF)', 'Clipboard', 'Web Share'],
+      streamingAndStorage: {
+        en: 'Live SSE streaming with Stop, Resume, and auto-resume on rate limits. Saved Notes live in browser localStorage with instant search, filters, and JSON backup/import.',
+        hi: 'Stop, Resume aur rate-limit auto-resume ke saath live SSE streaming. Saved Notes aapke browser ke localStorage mein search, filters aur backup/import ke saath save rehte hain.',
+      },
+      privacy: {
+        en: 'No visitor sign-up required. Bring-your-own API keys are verified before saving and sent per request without logging or server storage, while saved study notes stay locally in your browser.',
+        hi: 'Kisi visitor sign-up ki zaroorat nahi. Aapki BYOK API key save hone se pehle verify hoti hai aur bina kisi server storage ya logging ke request mein use hoti hai; saare saved notes browser mein local rehte hain.',
+      },
+    },
+    media: {
+      id: 'prj-02-preview',
+      type: 'image',
+      src: '/images/hinglishtube.png',
+      title: {
+        en: 'HinglishTube — Flagship Build (PRJ-02)',
+        hi: 'HinglishTube — Flagship Build (PRJ-02)',
+      },
+      caption: {
+        en: 'Turn YouTube videos and transcripts into structured Roman Hinglish or English study notes.',
+        hi: 'YouTube videos aur transcripts se Roman Hinglish ya English mein structured study notes banayein.',
+      },
+      category: 'Flagship Build',
+      country: 'Siddharth Productions',
+      location: 'hinglishtube.vercel.app',
+      date: '2026',
+      badge: {en: 'PRJ-02 · Flagship Build', hi: 'PRJ-02 · Flagship Build'},
+    },
+  },
+  {
+    id: 'PRJ-01',
+    featured: false,
+    category: {en: 'Web Build', hi: 'Web Build'},
+    title: 'Startup Landing Page',
+    tagline: {
+      en: 'Built by Siddharth Sharma.',
+      hi: 'Siddharth Sharma dwara banaya gaya.',
+    },
+    description: {
+      en: 'Responsive startup landing page featuring sticky navigation, interactive inquiry form, and structured data table.',
+      hi: 'Responsive startup landing page jisme sticky navigation, interactive inquiry form, aur structured data table hai.',
+    },
+    overview: {
+      en: 'Built directly with clean HTML5 and CSS3 without external CSS frameworks. Uses Montserrat typography, sticky top navigation, an interactive inquiry form, and a structured data table.',
+      hi: 'Bina kisi external CSS framework ke clean HTML5 aur CSS3 mein banaya gaya. Isme Montserrat typography, sticky top navigation, interactive inquiry form, aur structured data table shamil hai.',
+    },
+    stack: ['HTML5', 'CSS3', 'Montserrat'],
+    year: '2026',
+    status: {en: 'Live', hi: 'Live'},
+    liveUrl: 'https://siddharth2580.github.io/startup-landing-page/',
+    githubUrl: 'https://github.com/siddharth2580/startup-landing-page',
+    highlights: [
+      {
+        en: 'Sticky navigation bar that stays clear and accessible while scrolling.',
+        hi: 'Sticky navigation bar jo scroll karte waqt hamesha saaf aur accessible rehta hai.',
+      },
+      {
+        en: 'Interactive inquiry form with clean spacing and readable inputs.',
+        hi: 'Clean spacing aur readable inputs ke saath interactive inquiry form.',
+      },
+      {
+        en: 'Structured HTML5 data table formatted for legibility across screen sizes.',
+        hi: 'Har screen size par saaf dikhne wala structured HTML5 data table.',
+      },
+    ],
+    media: {
+      id: 'prj-01-preview',
+      type: 'image',
+      src: '/src/assets/images/workspace_city_horizon_1797072404414.jpg',
+      title: {
+        en: 'Startup Landing Page — PRJ-01',
+        hi: 'Startup Landing Page — PRJ-01',
+      },
+      caption: {
+        en: 'Responsive landing page built with HTML5, CSS3, and Montserrat typography.',
+        hi: 'HTML5, CSS3, aur Montserrat typography se bana responsive landing page.',
+      },
+      category: 'Web Build',
+      country: 'Workspace',
+      location: 'GitHub Pages',
+      date: '2026',
+      badge: {en: 'PRJ-01 · Live Build', hi: 'PRJ-01 · Live Build'},
+    },
+  },
+];
+
+/**
+ * EXACT ACADEMIC RECORD (Only percentages shown for 10th & 12th)
+ * @type {EducationItem[]}
+ */
+export const EDUCATION_MILESTONES = [
+  {
+    id: 'EDU-01',
+    period: '2025 – 2027',
+    degreeOrProgram: {
+      en: 'Master of Computer Applications (MCA) — Computer Science',
+      hi: 'Master of Computer Applications (MCA) — Computer Science',
+    },
+    institution: 'Chandigarh University',
+    field: {en: 'Postgraduate · Computer Science', hi: 'Postgraduate · Computer Science'},
+    status: {en: 'Pursuing', hi: 'Pursuing (Jaari)'},
+    description: {
+      en: 'Postgraduate degree in Computer Applications focused on software engineering, web architecture, algorithms, and modern full-stack development.',
+      hi: 'Computer Applications mein postgraduate degree, jisme software engineering, web architecture, algorithms aur modern full-stack development par focus hai.',
+    },
+  },
+  {
+    id: 'EDU-02',
+    period: '2022 – 2025',
+    degreeOrProgram: {
+      en: 'Bachelor of Computer Applications (BCA) — Computer Science',
+      hi: 'Bachelor of Computer Applications (BCA) — Computer Science',
+    },
+    institution: 'Vaish College of Engineering, Rohtak, Haryana, India',
+    field: {en: 'Undergraduate · Computer Science', hi: 'Undergraduate · Computer Science'},
+    status: {en: 'Completed', hi: 'Completed'},
+    description: {
+      en: 'Completed undergraduate studies in Computer Applications covering programming fundamentals, data structures, databases, and web development.',
+      hi: 'Computer Applications mein undergraduate degree complete ki—jisme programming fundamentals, data structures, databases aur web development shamil the.',
+    },
+  },
+  {
+    id: 'EDU-03',
+    period: 'Senior Secondary',
+    degreeOrProgram: {
+      en: 'Senior Secondary (Class 12th)',
+      hi: 'Senior Secondary (Class 12th)',
+    },
+    institution: 'A.F.C Sr. Sec. School, Sampla, Rohtak, Haryana, India',
+    field: {en: 'Class 12th', hi: 'Class 12th'},
+    score: '70.8%',
+    status: {en: 'Completed', hi: 'Completed'},
+    description: {
+      en: 'Completed Senior Secondary schooling at A.F.C Sr. Sec. School, Sampla, Rohtak with a score of 70.8%.',
+      hi: 'A.F.C Sr. Sec. School, Sampla, Rohtak se 70.8% score ke saath Class 12th complete ki.',
+    },
+  },
+  {
+    id: 'EDU-04',
+    period: 'Secondary',
+    degreeOrProgram: {
+      en: 'Secondary (Class 10th)',
+      hi: 'Secondary (Class 10th)',
+    },
+    institution: 'A.F.C Sr. Sec. School, Sampla, Rohtak, Haryana, India',
+    field: {en: 'Class 10th', hi: 'Class 10th'},
+    score: '57.2%',
+    status: {en: 'Completed', hi: 'Completed'},
+    description: {
+      en: 'Completed Secondary schooling at A.F.C Sr. Sec. School, Sampla, Rohtak with a score of 57.2%.',
+      hi: 'A.F.C Sr. Sec. School, Sampla, Rohtak se 57.2% score ke saath Class 10th complete ki.',
+    },
+  },
+];
+
+/**
+ * SPECIALIZED TRAINING & COURSES
+ * @type {SpecializedTrainingItem[]}
+ */
+export const SPECIALIZED_TRAINING = [
+  {
+    id: 'TRN-01',
+    program: {
+      en: 'MERN Full Stack & GenAI Engineering',
+      hi: 'MERN Full Stack & GenAI Engineering',
+    },
+    platform: 'AccioJob',
+    status: {
+      en: 'Ongoing (2026)',
+      hi: 'Ongoing (2026)',
+    },
+    description: {
+      en: 'Structured full-stack web engineering and Generative AI curriculum covering modern JavaScript, React frontend architecture, Node.js/Express/MongoDB backends, and practical LLM application patterns.',
+      hi: 'Structured full-stack web engineering aur Generative AI curriculum—jisme modern JavaScript, React frontend, Node.js/Express/MongoDB backend, aur practical LLM concepts cover kiye ja rahe hain.',
+    },
+    tracks: [
+      {
+        code: '01',
+        title: {en: 'JavaScript Foundations', hi: 'JavaScript Foundations'},
+        topics: ['Core JS', 'ES6+', 'Async/Await', 'DOM Manipulation', 'REST APIs'],
+      },
+      {
+        code: '02',
+        title: {en: 'Frontend Engineering', hi: 'Frontend Engineering'},
+        topics: [
+          'HTML5',
+          'CSS3 (Flexbox & Grid)',
+          'Responsive Design',
+          'React',
+          'State Management & Routing',
+        ],
+      },
+      {
+        code: '03',
+        title: {en: 'Backend & Databases', hi: 'Backend Aur Databases'},
+        topics: [
+          'Node.js',
+          'Express.js',
+          'MongoDB',
+          'Token-Based Authentication',
+          'API Testing (Postman)',
+        ],
+      },
+      {
+        code: '04',
+        title: {en: 'Generative AI Engineering', hi: 'Generative AI Engineering'},
+        topics: [
+          'LLM Fundamentals',
+          'Prompt Engineering',
+          'Structured Outputs & Streaming',
+          'Tool Use / MCP & RAG Concepts',
+        ],
+      },
+    ],
+  },
+];
+
+/**
+ * VERIFIED CERTIFICATIONS WITH GOOGLE DRIVE CREDENTIAL LINKS
+ * @type {CertificationItem[]}
+ */
+export const CERTIFICATIONS = [
+  {
+    id: 'CERT-01',
+    title: {
+      en: 'Generative AI Mastermind — Certificate of Completion',
+      hi: 'Generative AI Mastermind — Certificate of Completion',
+    },
+    issuer: 'Outskill',
+    details: {
+      en: 'Hands-on training covering modern Generative AI workflows, prompting, and practical application.',
+      hi: 'Modern Generative AI workflows, prompting, aur practical applications par hands-on training.',
+    },
+    credentialUrl:
+      'https://drive.google.com/file/d/1yzNJHd2dTMk416xrIAM3uloA_yae9yVA/view?usp=drive_link',
+  },
+  {
+    id: 'CERT-02',
+    title: {
+      en: 'Complete Web Development Course — Certificate of Completion',
+      hi: 'Complete Web Development Course — Certificate of Completion',
+    },
+    issuer: 'Udemy (Instructor: Hitesh Choudhary)',
+    details: {
+      en: '97 Total Hours · Issued Dec 20, 2025',
+      hi: '97 Total Hours · Issued Dec 20, 2025',
+    },
+    credentialId: 'UC-5afa46ff-2689-4212-95eb-ac6ec4461b65',
+    credentialUrl:
+      'https://drive.google.com/file/d/1hv_NBPdvSz4oMLIONYVXFBRYVW5VBbql/view?usp=drive_link',
+  },
+];
+
+/**
+ * MOMENTS GALLERY (Photos & Auto-Playing / Playable Videos)
+ * 10 curated multi-country cards across Switzerland, Japan, Iceland,
+ * Italy, Norway, and New Zealand.
+ * @type {MediaAsset[]}
+ */
+export const MOMENTS_GALLERY = [
+  {
+    id: 'MOM-01',
+    type: 'image',
+    src: '/src/assets/images/swiss_alpine_sunshine_1796113538812.jpg',
+    title: {
+      en: 'Alpine Lake & Morning Peaks',
+      hi: 'Alpine Lake Aur Subah Ki Pahadiyan',
+    },
+    caption: {
+      en: 'Crisp morning sunshine over turquoise mountain water and snow-dusted Swiss summits.',
+      hi: 'Swiss pahadon aur neele lake ke paani par subah ki saaf dhoop.',
+    },
+    category: 'Switzerland',
+    country: 'Switzerland',
+    location: 'Swiss Alps, Switzerland',
+    date: '2026',
+  },
+  {
+    id: 'MOM-02',
+    type: 'video',
+    src: '/media/switzerland-alpine-motion.mp4',
+    poster: '/src/assets/images/swiss_golden_lake_1796113539101.jpg',
+    title: {
+      en: 'Golden Hour Over Alpine Water',
+      hi: 'Alpine Lake Par Golden Hour',
+    },
+    caption: {
+      en: 'Looping clip of evening mist drifting across calm mountain water beneath warm ridges.',
+      hi: 'Shaam ke samay shaant pahadi paani ke upar halka kohra aur dhalti roshni.',
+    },
+    category: 'Videos',
+    country: 'Switzerland',
+    location: 'Lake Brienz, Switzerland',
+    date: '2026',
+  },
+  {
+    id: 'MOM-03',
+    type: 'image',
+    src: '/src/assets/images/japan_kyoto_street_1797072401972.jpg',
+    title: {
+      en: 'Twilight Lane in Kyoto',
+      hi: 'Kyoto Ki Shaam Ki Gali',
+    },
+    caption: {
+      en: 'Traditional wooden storefronts, paper lanterns, and rain-washed cobblestones at dusk.',
+      hi: 'Traditional lakdi ki dukanein, paper lanterns, aur barish se bheegi patthar ki gali.',
+    },
+    category: 'Japan',
+    country: 'Japan',
+    location: 'Higashiyama, Kyoto, Japan',
+    date: '2026',
+  },
+  {
+    id: 'MOM-04',
+    type: 'video',
+    src: '/media/japan-kyoto-twilight.mp4',
+    poster: '/src/assets/images/japan_kyoto_street_1797072401972.jpg',
+    title: {
+      en: 'Kyoto Lantern Walk',
+      hi: 'Kyoto Lantern Walk',
+    },
+    caption: {
+      en: 'Slow evening motion clip looking toward the wooden pagoda down a quiet Kyoto street.',
+      hi: 'Kyoto ki shaant gali mein door dikhte pagoda ki taraf jaata slow evening clip.',
+    },
+    category: 'Videos',
+    country: 'Japan',
+    location: 'Kyoto, Japan',
+    date: '2026',
+  },
+  {
+    id: 'MOM-05',
+    type: 'image',
+    src: '/src/assets/images/iceland_black_sand_1797072403349.jpg',
+    title: {
+      en: 'Reynisfjara Black-Sand Coast',
+      hi: 'Reynisfjara Black-Sand Coast',
+    },
+    caption: {
+      en: 'Volcanic black sand, basalt rock columns, and Atlantic surf under silver Nordic clouds.',
+      hi: 'Iceland ki kaali volcanic ret, basalt chattanein aur Atlantic samundar ki lehrein.',
+    },
+    category: 'Iceland',
+    country: 'Iceland',
+    location: 'Vík, Iceland',
+    date: '2026',
+  },
+  {
+    id: 'MOM-06',
+    type: 'image',
+    src: '/src/assets/images/italy_dolomites_peaks_1797072401696.jpg',
+    title: {
+      en: 'Dolomites Morning Pass',
+      hi: 'Dolomites Morning Pass',
+    },
+    caption: {
+      en: 'Pale limestone spires rising above green alpine meadows and a winding mountain road.',
+      hi: 'Hare maidanon aur ghumavdaar pahadi raaste ke upar khade Dolomites ke pahad.',
+    },
+    category: 'Italy',
+    country: 'Italy',
+    location: 'Dolomites, Italy',
+    date: '2026',
+  },
+  {
+    id: 'MOM-07',
+    type: 'image',
+    src: '/src/assets/images/travel_coastal_horizon_1796112951888.jpg',
+    title: {
+      en: 'Amalfi Sandstone Promenade',
+      hi: 'Amalfi Sandstone Promenade',
+    },
+    caption: {
+      en: 'Sunlit stone arches overlooking calm Mediterranean water under a clear morning sky.',
+      hi: 'Saaf subah ke aasman aur shaant Mediterranean samundar ke kinaare dhoop bhara walkway.',
+    },
+    category: 'Italy',
+    country: 'Italy',
+    location: 'Amalfi Coast, Italy',
+    date: '2026',
+  },
+  {
+    id: 'MOM-08',
+    type: 'video',
+    src: '/media/norway-fjord-drift.mp4',
+    poster: '/src/assets/images/norway_fjord_morning_1797072403303.jpg',
+    title: {
+      en: 'Morning Drift Across the Fjord',
+      hi: 'Norway Fjord Mein Subah Ka Safar',
+    },
+    caption: {
+      en: 'Looping video clip of sheer granite cliffs, cascading waterfalls, and glassy fjord water.',
+      hi: 'Oonchi granite pahadiyon, jharnon aur sheeshe jaise shaant fjord paani ka video clip.',
+    },
+    category: 'Videos',
+    country: 'Norway',
+    location: 'Aurlandsfjord, Norway',
+    date: '2026',
+  },
+  {
+    id: 'MOM-09',
+    type: 'image',
+    src: '/src/assets/images/newzealand_alpine_road_1797072403072.jpg',
+    title: {
+      en: 'Southern Alps Open Highway',
+      hi: 'Southern Alps Open Highway',
+    },
+    caption: {
+      en: 'An open stretch of highway curving through golden plains toward snow-capped peaks.',
+      hi: 'Sunehre maidanon se guzarta khula highway jo barf wali pahadiyon ki taraf jaata hai.',
+    },
+    category: 'New Zealand',
+    country: 'New Zealand',
+    location: 'Mount Cook Road, New Zealand',
+    date: '2026',
+  },
+  {
+    id: 'MOM-10',
+    type: 'image',
+    src: '/src/assets/images/swiss_starlit_peaks_1796113539958.jpg',
+    title: {
+      en: 'Starlit Alpine Night',
+      hi: 'Taaron Bhari Alpine Raat',
+    },
+    caption: {
+      en: 'Clear mountain night sky above dark silhouettes of high-altitude peaks.',
+      hi: 'Oonche pahadon ke upar taaron se bhara saaf raat ka aasman.',
+    },
+    category: 'Switzerland',
+    country: 'Switzerland',
+    location: 'Zermatt, Switzerland',
+    date: '2026',
+  },
+];
+
+export const GALLERY_CATEGORIES = [
+  'All',
+  'Videos',
+  'Switzerland',
+  'Japan',
+  'Iceland',
+  'Italy',
+  'Norway',
+  'New Zealand',
+];
+
+/**
+ * ABOUT PAGE CONTENT (EN + ROMAN HINGLISH)
+ */
+export const ABOUT_STORY = {
+  quote: {
+    en: '“Build things that work cleanly, keep exploring new places, and let the work speak for itself.”',
+    hi: '“Aisi cheezein banao jo cleanly kaam karein, nayi jagahon ko explore karte raho, aur kaam ko khud bolne do.”',
+  },
+  paragraphs: [
+    {
+      en: 'Siddharth Universe is a personal space by Siddharth Productions bringing together projects built, things learned, and places explored—without boxing everything into a single label or role.',
+      hi: 'Siddharth Universe, Siddharth Productions ka ek personal space hai jo banaye gaye projects, padhai ke milestones, aur explore ki gayi jagahon ko ek saath laata hai—bina kisi ek label mein bandhe.',
+    },
+    {
+      en: 'Everything shown here reflects active, verified work: HinglishTube (PRJ-02), a YouTube-to-study-notes web application built by Siddharth Sharma; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
+      hi: 'Yahan jo bhi dikhta hai woh sab real aur active hai: HinglishTube (PRJ-02), Siddharth Sharma dwara banaya gaya YouTube-to-study-notes app; Startup Landing Page (PRJ-01); Chandigarh University mein MCA, AccioJob par ongoing MERN & GenAI training, aur Outskill va Udemy certificates; saath mein ek multi-country visual gallery.',
+    },
+  ],
+};
+
+/**
+ * VERIFIED SKILLS & TECHNICAL STACK
+ * Grounded strictly in shipped projects (HinglishTube, Startup Landing Page)
+ * and ongoing coursework.
+ */
+export const TECHNICAL_TOOLKIT = [
+  {
+    code: '01',
+    title: {en: 'Frontend & UI', hi: 'Frontend Aur UI'},
+    items: [
+      'HTML5',
+      'CSS3',
+      'JavaScript (ES6+)',
+      'TypeScript',
+      'React',
+      'Tailwind CSS',
+      'Vite',
+    ],
+  },
+  {
+    code: '02',
+    title: {en: 'Backend & APIs', hi: 'Backend Aur APIs'},
+    items: [
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'Server-Sent Events (SSE)',
+      'MongoDB (Coursework)',
+    ],
+  },
+  {
+    code: '03',
+    title: {en: 'Tools & Workflow', hi: 'Tools Aur Workflow'},
+    items: ['Git', 'GitHub', 'Bun', 'Vercel', 'Render', 'Postman'],
+  },
+];
+
+/**
+ * @type {UniversePillar[]}
+ */
+export const UNIVERSE_PILLARS = [
+  {
+    index: '01',
+    title: {en: 'Active Builds', hi: 'Active Builds'},
+    detail: {
+      en: 'Featuring HinglishTube (PRJ-02) and Startup Landing Page (PRJ-01), each with live deployments and open GitHub repositories.',
+      hi: 'HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)—dono live deployments aur GitHub repositories ke saath.',
+    },
+    to: '/projects',
+    ctaLabel: {en: 'Open Projects', hi: 'Projects Kholein'},
+  },
+  {
+    index: '02',
+    title: {en: 'Education, Training & Certificates', hi: 'Education, Training Aur Certificates'},
+    detail: {
+      en: 'Academic milestones from Class 10th & 12th through BCA and MCA at Chandigarh University, AccioJob MERN & GenAI coursework, and verified Outskill & Udemy credentials.',
+      hi: 'Class 10th aur 12th se BCA aur Chandigarh University mein MCA tak ka record, AccioJob MERN & GenAI coursework, aur verified Outskill va Udemy certificates.',
+    },
+    to: '/education',
+    ctaLabel: {en: 'Open Education', hi: 'Education Kholein'},
+  },
+  {
+    index: '03',
+    title: {en: 'Global Moments', hi: 'Global Moments'},
+    detail: {
+      en: 'Photographs and short video clips spanning Switzerland, Japan, Iceland, Italy, Norway, and New Zealand.',
+      hi: 'Switzerland, Japan, Iceland, Italy, Norway, aur New Zealand ke photos aur short video clips.',
+    },
+    to: '/moments',
+    ctaLabel: {en: 'Open Moments', hi: 'Moments Kholein'},
+  },
+];
+
+/**
+ * FOOTER CONFIGURATION
+ */
+export const FOOTER_DATA = {
+  brandTitle: 'Siddharth Universe',
+  brandDescription: {
+    en: 'Siddharth Universe is a personal digital archive by Siddharth Productions—bringing together active web builds, education milestones, and visual moments across places.',
+    hi: 'Siddharth Universe, Siddharth Productions ka ek personal digital archive hai—jahan active web builds, education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
+  },
+  /** @type {FooterLinkItem[]} */
+  exploreLinks: [
+    {label: {en: 'Home', hi: 'Home'}, to: '/'},
+    {label: {en: 'Projects', hi: 'Projects'}, to: '/projects'},
+    {label: {en: 'Education', hi: 'Education'}, to: '/education'},
+    {label: {en: 'Moments', hi: 'Moments'}, to: '/moments'},
+    {label: {en: 'About', hi: 'About'}, to: '/about'},
+  ],
+  /** @type {FooterLinkItem[]} */
+  highlightLinks: [
+    {
+      label: {en: 'HinglishTube', hi: 'HinglishTube'},
+      href: 'https://hinglishtube.vercel.app',
+    },
+    {
+      label: {en: 'Startup Landing Page', hi: 'Startup Landing Page'},
+      href: 'https://siddharth2580.github.io/startup-landing-page/',
+    },
+    {
+      label: {en: 'GitHub Profile', hi: 'GitHub Profile'},
+      href: 'https://github.com/siddharth2580',
+    },
+  ],
+  /** @type {SocialLinkItem[]} */
+  socialLinks: SOCIAL_LINKS,
+  copyright: '© 2026 Siddharth Productions. All rights reserved.',
+  feedbackNote: {
+    en: 'Want to connect or share feedback? Reach out on social media.',
+    hi: 'Connect karna ya feedback dena chahte hain? Social media par sampark karein.',
+  },
+  signature: 'A Siddharth Production',
+};

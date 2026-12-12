@@ -1,0 +1,6 @@
+{
+  "name": "Siddharth Universe",
+  "description": "Siddharth Universe (SU): a personal hub bringing together active web builds, academic milestones, and visual moments captured across different places.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
