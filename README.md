@@ -3,7 +3,7 @@
 **Live Deployment:** [https://siddharth-universe.vercel.app/](https://siddharth-universe.vercel.app/)  
 **A Siddharth Production**
 
-Siddharth Universe (`SU`) is a personal digital archive and web hub bringing together active software builds, academic milestones, certifications, and visual moments across places.
+ Siddharth Production (`SP`) is a personal digital archive and web hub bringing together active software builds, academic milestones, certifications, and visual moments across places.
 
 ---
 
