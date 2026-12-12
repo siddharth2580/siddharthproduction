@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SIDDHARTH UNIVERSE (SU) — BILINGUAL DATA REGISTRY (EN + ROMAN HINGLISH)
+ * SIDDHARTH PRODUCTION (SP) — BILINGUAL DATA REGISTRY (EN + ROMAN HINGLISH)
  * ============================================================================
  * Single source of truth for:
  * - Bilingual UI strings & page copy (`en`: English, `hi`: natural Roman Hinglish)
@@ -189,10 +189,10 @@ export const UI_COPY = {
     backToHome: {en: 'Back to Home', hi: 'Home Par Wapas'},
   },
   home: {
-    exploreUniverse: {en: 'Explore Universe', hi: 'Universe Explore Karein'},
+    exploreUniverse: {en: 'Explore Archive', hi: 'Archive Explore Karein'},
     viewPhoto: {en: 'View Photo', hi: 'Photo Dekhein'},
     overviewKicker: {en: 'Overview', hi: 'Parichay'},
-    aboutCta: {en: 'About Siddharth Universe', hi: 'Siddharth Universe Ke Baare Mein'},
+    aboutCta: {en: 'About Siddharth Production', hi: 'Siddharth Production Ke Baare Mein'},
     highlightsKicker: {
       en: 'Flagship Showcase & Highlights',
       hi: 'Flagship Build Aur Highlights',
@@ -282,7 +282,7 @@ export const UI_COPY = {
     videoClipBadge: {en: 'Video Clip', hi: 'Video Clip'},
   },
   aboutPage: {
-    title: {en: 'About Siddharth Universe', hi: 'Siddharth Universe Ke Baare Mein'},
+    title: {en: 'About Siddharth Production', hi: 'Siddharth Production Ke Baare Mein'},
     overviewKicker: {en: 'Overview', hi: 'Parichay'},
     stackKicker: {en: 'Verified Skills', hi: 'Verified Skills'},
     stackHeading: {en: 'Skills & Technical Stack', hi: 'Skills Aur Technical Stack'},
@@ -385,30 +385,30 @@ export const SOCIAL_LINKS = [
 ];
 
 export const UNIVERSE_IDENTITY = {
-  monogram: 'SU',
-  brandName: 'SIDDHARTH UNIVERSE',
+  monogram: 'SP',
+  brandName: 'SIDDHARTH PRODUCTION',
   coordinates: {
-    en: 'SIDDHARTH UNIVERSE · PROJECTS · MILESTONES · JOURNEYS',
-    hi: 'SIDDHARTH UNIVERSE · PROJECTS · MILESTONES · JOURNEYS',
+    en: 'SIDDHARTH PRODUCTION // DIGITAL ARCHIVE & BUILDS',
+    hi: 'SIDDHARTH PRODUCTION // DIGITAL ARCHIVE & BUILDS',
   },
   heroKicker: {
     en: 'Projects · Milestones · Journeys',
     hi: 'Projects · Milestones · Journeys',
   },
-  heroHeadline: 'SIDDHARTH UNIVERSE',
+  heroHeadline: 'SIDDHARTH PRODUCTION',
   heroSubtitle: {
     en: 'Projects, milestones, and journeys across the world.',
     hi: 'Projects, education milestones, aur duniya bhar ke journeys ek saath.',
   },
   missionStatement: {
-    en: 'A personal hub bringing together active web builds—led by HinglishTube—academic milestones, and visual moments captured across different places.',
-    hi: 'Ek personal hub jahan active web builds—HinglishTube ke saath—education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
+    en: 'A personal digital archive and studio bringing together active web builds—led by HinglishTube—academic milestones, and visual moments captured across different places.',
+    hi: 'Ek personal digital archive aur studio jahan active web builds—HinglishTube ke saath—education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
   },
   pullQuote: {
     en: '“Build things that work cleanly, keep exploring new places, and let the work speak for itself.”',
     hi: '“Aisi cheezein banao jo cleanly kaam karein, nayi jagahon ko explore karte raho, aur kaam ko khud bolne do.”',
   },
-  pullQuoteAuthor: 'SIDDHARTH UNIVERSE',
+  pullQuoteAuthor: 'SIDDHARTH PRODUCTION',
   githubHandle: 'siddharth2580',
   githubUrl: 'https://github.com/siddharth2580',
   copyrightYear: 2026,
@@ -588,7 +588,7 @@ export const SPLIT_SPOTLIGHTS = [
         hi: 'HinglishTube (PRJ-02) mein structured study notes, timestamped points aur saaf reading layout.',
       },
       category: 'Flagship Build',
-      country: 'Siddharth Productions',
+      country: 'Siddharth Production',
       location: 'hinglishtube.vercel.app',
       date: '2026',
       badge: {en: 'PRJ-02 · HinglishTube Live', hi: 'PRJ-02 · HinglishTube Live'},
@@ -641,8 +641,8 @@ export const PROJECTS = [
     category: {en: 'Flagship Build', hi: 'Flagship Build'},
     title: 'HinglishTube',
     tagline: {
-      en: 'A product of Siddharth Productions, built by Siddharth Sharma.',
-      hi: 'Siddharth Productions ka ek product, Siddharth Sharma dwara banaya gaya.',
+      en: 'A product of Siddharth Production, built by Siddharth Sharma.',
+      hi: 'Siddharth Production ka ek product, Siddharth Sharma dwara banaya gaya.',
     },
     description: {
       en: 'Turn YouTube videos and transcripts into structured study notes in natural Roman Hinglish or clear professional English—generating a concise summary, timestamped important notes, key takeaways, and explained key terms.',
@@ -733,7 +733,7 @@ export const PROJECTS = [
         hi: 'YouTube videos aur transcripts se Roman Hinglish ya English mein structured study notes banayein.',
       },
       category: 'Flagship Build',
-      country: 'Siddharth Productions',
+      country: 'Siddharth Production',
       location: 'hinglishtube.vercel.app',
       date: '2026',
       badge: {en: 'PRJ-02 · Flagship Build', hi: 'PRJ-02 · Flagship Build'},
@@ -1166,8 +1166,8 @@ export const ABOUT_STORY = {
   },
   paragraphs: [
     {
-      en: 'Siddharth Universe is a personal space by Siddharth Productions bringing together projects built, things learned, and places explored—without boxing everything into a single label or role.',
-      hi: 'Siddharth Universe, Siddharth Productions ka ek personal space hai jo banaye gaye projects, padhai ke milestones, aur explore ki gayi jagahon ko ek saath laata hai—bina kisi ek label mein bandhe.',
+      en: 'Siddharth Production is a personal digital archive and studio bringing together projects built, things learned, and places explored—without boxing everything into a single label or role.',
+      hi: 'Siddharth Production ek personal digital archive aur studio hai jo banaye gaye projects, padhai ke milestones, aur explore ki gayi jagahon ko ek saath laata hai—bina kisi ek label mein bandhe.',
     },
     {
       en: 'Everything shown here reflects active, verified work: HinglishTube (PRJ-02), a YouTube-to-study-notes web application built by Siddharth Sharma; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
@@ -1253,10 +1253,10 @@ export const UNIVERSE_PILLARS = [
  * FOOTER CONFIGURATION
  */
 export const FOOTER_DATA = {
-  brandTitle: 'Siddharth Universe',
+  brandTitle: 'Siddharth Production',
   brandDescription: {
-    en: 'Siddharth Universe is a personal digital archive by Siddharth Productions—bringing together active web builds, education milestones, and visual moments across places.',
-    hi: 'Siddharth Universe, Siddharth Productions ka ek personal digital archive hai—jahan active web builds, education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
+    en: 'Siddharth Production is a personal digital archive and studio—bringing together active web builds, education milestones, and visual moments across places.',
+    hi: 'Siddharth Production ek personal digital archive aur studio hai—jahan active web builds, education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
   },
   /** @type {FooterLinkItem[]} */
   exploreLinks: [
@@ -1283,7 +1283,7 @@ export const FOOTER_DATA = {
   ],
   /** @type {SocialLinkItem[]} */
   socialLinks: SOCIAL_LINKS,
-  copyright: '© 2026 Siddharth Productions. All rights reserved.',
+  copyright: '© 2026 Siddharth Production. All rights reserved.',
   feedbackNote: {
     en: 'Want to connect or share feedback? Reach out on social media.',
     hi: 'Connect karna ya feedback dena chahte hain? Social media par sampark karein.',

@@ -58,7 +58,7 @@ function MonogramCrest({compact = false}: {compact?: boolean}) {
           fontWeight="700"
           textAnchor="middle"
         >
-          U
+          P
         </text>
       </svg>
     </span>
@@ -211,19 +211,19 @@ export function Navbar({
           }`}
         >
           <div className="editorial-container flex min-h-[68px] items-center justify-between gap-2.5 py-2 sm:gap-4 lg:h-16 lg:min-h-[64px] lg:py-0">
-            {/* Left: SU Architectural Monogram Crest + Brand Title */}
+            {/* Left: SP Architectural Monogram Crest + Brand Title */}
             <NavLink
               to="/"
               end
               className="focus-editorial group flex min-h-[44px] min-w-0 shrink items-center gap-2.5 sm:gap-3.5"
-              aria-label="Siddharth Universe Home"
+              aria-label="Siddharth Production Home"
             >
               <MonogramCrest compact />
 
               {/* Compact 2-line architectural wordmark on very narrow phones (<420px), single-line above */}
               <span className="font-serif-editorial flex flex-col leading-[1.12] font-bold tracking-[0.05em] text-[var(--text-primary)] min-[420px]:hidden">
                 <span className="text-[11px]">SIDDHARTH</span>
-                <span className="text-[11px] text-[var(--brand-primary)]">UNIVERSE</span>
+                <span className="text-[11px] text-[var(--brand-primary)]">PRODUCTION</span>
               </span>
               <span className="font-serif-editorial hidden text-[15px] font-bold tracking-[0.04em] text-[var(--text-primary)] whitespace-nowrap min-[420px]:inline sm:text-lg">
                 {UNIVERSE_IDENTITY.brandName}

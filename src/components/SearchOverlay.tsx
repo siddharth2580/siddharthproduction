@@ -56,7 +56,7 @@ export function SearchOverlay({
         group: 'Pages',
         label: `${t(UI_COPY.nav.home)} — ${t(UI_COPY.home.overviewKicker)}`,
         detail: 'Route: /',
-        keywords: 'home landing overview siddharth universe hinglishtube',
+        keywords: 'home landing overview siddharth production sp hinglishtube',
         action: () => {
           navigate('/');
           onClose();
@@ -100,7 +100,7 @@ export function SearchOverlay({
         group: 'Pages',
         label: `${t(UI_COPY.nav.about)} — ${t(UI_COPY.aboutPage.title)}`,
         detail: 'Route: /about',
-        keywords: 'about overview tools technologies siddharth productions',
+        keywords: 'about overview tools technologies siddharth production sp',
         action: () => {
           navigate('/about');
           onClose();
@@ -322,7 +322,7 @@ export function SearchOverlay({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t(UI_COPY.search.placeholder)}
                 className="min-h-[44px] w-full min-w-0 bg-transparent text-base text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none"
-                aria-label="Search Siddharth Universe"
+                aria-label="Search Siddharth Production"
               />
               <button
                 type="button"

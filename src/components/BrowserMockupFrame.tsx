@@ -123,7 +123,7 @@ export function BrowserMockupFrame({
                 </ul>
               </div>
               <p className="font-mono-editorial border-t border-[var(--border-hairline)] pt-2 text-[9px] text-[var(--text-secondary)]">
-                Siddharth Productions
+                Siddharth Production
               </p>
             </div>
           </div>
