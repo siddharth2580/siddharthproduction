@@ -114,100 +114,103 @@ export function Navbar({
           className="hidden h-11 text-[13px] text-white transition-colors duration-450 lg:block"
           style={{backgroundColor: 'var(--utility-bg)'}}
         >
-          <div className="editorial-container flex h-full items-center justify-between gap-4">
-            <p className="font-mono-editorial truncate text-[11px] tracking-[0.12em] text-white/92">
+          <div className="editorial-container flex h-full items-center justify-between gap-6">
+            <p className="font-mono-editorial min-w-0 truncate text-[11px] leading-none tracking-[0.12em] text-white/92">
               {t(UNIVERSE_IDENTITY.coordinates)}
             </p>
 
-            <div className="flex shrink-0 items-center gap-4">
-              <nav aria-label="Quick section links" className="flex items-center gap-4">
+            <div className="flex h-8 shrink-0 items-center gap-[18px]">
+              <nav
+                aria-label="Quick section links"
+                className="flex h-8 items-center gap-[18px]"
+              >
                 {utilityLinks.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="inline-flex min-h-[36px] items-center text-[13px] text-white/88 transition-colors hover:text-white whitespace-nowrap"
+                    className="focus-editorial inline-flex h-8 items-center rounded-[6px] px-1 text-[13px] leading-none text-white/88 transition-colors hover:text-white whitespace-nowrap"
                   >
                     {item.label}
                   </Link>
                 ))}
               </nav>
 
-              <span className="h-3.5 w-px bg-white/25" aria-hidden="true" />
-
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 px-1 text-[13px] text-white/92 transition-colors hover:text-white whitespace-nowrap"
-                aria-label="Open Search Overlay"
-              >
-                <Search className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t(UI_COPY.nav.search)}</span>
-                <kbd className="font-mono-editorial ml-0.5 rounded bg-white/15 px-1.5 py-0.5 text-[10px] text-white">
-                  ⌘K
-                </kbd>
-              </button>
-
-              <span className="h-3.5 w-px bg-white/25" aria-hidden="true" />
-
-              {/* EN | HI Segmented Language Pill Toggle */}
-              <div
-                role="group"
-                aria-label="Language selector"
-                className="inline-flex items-center rounded-full border border-white/25 bg-black/20 p-0.5"
-              >
+              <div className="flex h-8 items-center gap-[10px]">
                 <button
                   type="button"
-                  onClick={() => setLang('en')}
-                  aria-pressed={lang === 'en'}
-                  className={`min-h-[28px] min-w-[34px] cursor-pointer rounded-full px-2.5 font-mono-editorial text-[10px] font-semibold tracking-[0.06em] transition-colors whitespace-nowrap ${
-                    lang === 'en'
-                      ? 'bg-white text-[#2E2D29]'
-                      : 'text-white/85 hover:text-white'
-                  }`}
+                  onClick={onOpenSearch}
+                  className="focus-editorial inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-2 text-[13px] leading-none text-white/92 transition-colors hover:bg-white/[0.08] hover:text-white whitespace-nowrap"
+                  aria-label="Open Search Overlay"
                 >
-                  EN
+                  <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t(UI_COPY.nav.search)}</span>
+                  <kbd className="font-mono-editorial ml-0.5 inline-flex items-center justify-center rounded-[6px] bg-white/[0.12] px-[6px] py-[2px] text-[11px] leading-none text-white/90">
+                    ⌘K
+                  </kbd>
                 </button>
+
+                {/* EN | HI Segmented Language Pill Toggle */}
+                <div
+                  role="group"
+                  aria-label="Language selector"
+                  className="inline-flex h-8 items-center rounded-full border border-white/20 bg-black/20 p-[2px]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLang('en')}
+                    aria-pressed={lang === 'en'}
+                    className={`inline-flex h-full min-w-[34px] cursor-pointer items-center justify-center rounded-full px-2.5 font-mono-editorial text-[11px] leading-none font-semibold tracking-[0.06em] transition-colors whitespace-nowrap ${
+                      lang === 'en'
+                        ? 'bg-white text-[#2E2D29]'
+                        : 'text-white/85 hover:text-white'
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang('hi')}
+                    aria-pressed={lang === 'hi'}
+                    className={`inline-flex h-full min-w-[34px] cursor-pointer items-center justify-center rounded-full px-2.5 font-mono-editorial text-[11px] leading-none font-semibold tracking-[0.06em] transition-colors whitespace-nowrap ${
+                      lang === 'hi'
+                        ? 'bg-white text-[#2E2D29]'
+                        : 'text-white/85 hover:text-white'
+                    }`}
+                  >
+                    HI
+                  </button>
+                </div>
+
+                {/* Light / Dark Theme Toggle */}
                 <button
                   type="button"
-                  onClick={() => setLang('hi')}
-                  aria-pressed={lang === 'hi'}
-                  className={`min-h-[28px] min-w-[34px] cursor-pointer rounded-full px-2.5 font-mono-editorial text-[10px] font-semibold tracking-[0.06em] transition-colors whitespace-nowrap ${
-                    lang === 'hi'
-                      ? 'bg-white text-[#2E2D29]'
-                      : 'text-white/85 hover:text-white'
-                  }`}
+                  onClick={onToggleTheme}
+                  className="focus-editorial inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-2 text-[13px] leading-none text-white/92 transition-colors hover:bg-white/[0.08] hover:text-white whitespace-nowrap"
+                  aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 >
-                  HI
+                  {isDark ? (
+                    <>
+                      <Sun className="h-3.5 w-3.5 shrink-0 text-[#D2C295]" aria-hidden="true" />
+                      <span>{t(UI_COPY.nav.light)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{t(UI_COPY.nav.dark)}</span>
+                    </>
+                  )}
                 </button>
               </div>
-
-              {/* Light / Dark Theme Toggle */}
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 px-1 text-[13px] text-white/92 transition-colors hover:text-white whitespace-nowrap"
-                aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              >
-                {isDark ? (
-                  <>
-                    <Sun className="h-3.5 w-3.5 text-[#D2C295]" aria-hidden="true" />
-                    <span>{t(UI_COPY.nav.light)}</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t(UI_COPY.nav.dark)}</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>
 
         {/* Tier 2: Main Navigation Bar */}
         <header
-          className={`border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/95 backdrop-blur-md transition-all duration-300 ${
-            scrolled ? 'shadow-[0_2px_12px_rgba(0,0,0,0.06)]' : ''
+          className={`border-b border-[var(--border-hairline)] backdrop-blur-[10px] transition-[background-color,box-shadow,border-color] duration-300 ${
+            scrolled
+              ? 'bg-[var(--bg-primary)]/94 shadow-[0_4px_20px_-6px_rgba(46,45,41,0.10)] dark:shadow-[0_6px_24px_-6px_rgba(0,0,0,0.45)]'
+              : 'bg-[var(--bg-primary)]'
           }`}
         >
           <div className="editorial-container flex min-h-[68px] items-center justify-between gap-2.5 py-2 sm:gap-4 lg:h-16 lg:min-h-[64px] lg:py-0">
@@ -232,7 +235,7 @@ export function Navbar({
 
             {/* Right: Desktop Page Links + Mobile/Tablet Single-Row Controls */}
             <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-              <nav aria-label="Main Navigation" className="hidden items-center gap-7 lg:flex">
+              <nav aria-label="Main Navigation" className="hidden items-center gap-[28px] lg:flex">
                 {mainNavLinks.map((link) => (
                   <NavLink
                     key={link.to}
@@ -243,7 +246,7 @@ export function Navbar({
                     {({isActive}) => (
                       <span
                         data-active={isActive}
-                        className={`nav-underline-link text-[15px] font-semibold ${
+                        className={`nav-underline-link text-[15px] leading-none font-semibold ${
                           isActive
                             ? 'text-[var(--brand-primary)]'
                             : 'text-[var(--text-primary)] hover:text-[var(--brand-primary)]'
@@ -393,7 +396,7 @@ export function Navbar({
                       <Search className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
                       <span>{t(UI_COPY.nav.search)}</span>
                     </span>
-                    <kbd className="font-mono-editorial text-[11px] text-[var(--text-secondary)]">
+                    <kbd className="font-mono-editorial inline-flex items-center justify-center rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-primary)] px-[6px] py-[2px] text-[11px] leading-none text-[var(--text-secondary)]">
                       ⌘K
                     </kbd>
                   </button>
