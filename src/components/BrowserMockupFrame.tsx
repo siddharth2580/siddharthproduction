@@ -11,6 +11,7 @@ interface BrowserMockupFrameProps {
   aspectClass?: string;
   onClick?: () => void;
   className?: string;
+  lazy?: boolean;
 }
 
 export function BrowserMockupFrame({
@@ -22,6 +23,7 @@ export function BrowserMockupFrame({
   aspectClass = 'aspect-[16/10]',
   onClick,
   className = '',
+  lazy = false,
 }: BrowserMockupFrameProps) {
   const {lang} = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
@@ -36,7 +38,8 @@ export function BrowserMockupFrame({
         <img
           src={screenshotSrc}
           alt={alt}
-          loading="eager"
+          loading={lazy ? 'lazy' : 'eager'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="editorial-media-zoom h-full w-full object-cover object-top"

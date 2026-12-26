@@ -300,7 +300,12 @@
 
 /* Smooth Transitions & Focus */
 .editorial-transition {
-  transition: all 0.38s var(--ease-editorial);
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    border-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial),
+    transform 0.3s var(--ease-editorial),
+    box-shadow 0.3s var(--ease-editorial);
 }
 
 .focus-editorial:focus-visible {

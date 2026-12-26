@@ -279,6 +279,7 @@ export const UI_COPY = {
       en: 'Select another country or switch back to All to view the full collection.',
       hi: 'Poora collection dekhne ke liye koi aur country choose karein ya All par wapas jaayein.',
     },
+    resetFilter: {en: 'Show All Moments', hi: 'Saare Moments Dikhaayein'},
     videoClipBadge: {en: 'Video Clip', hi: 'Video Clip'},
   },
   aboutPage: {
@@ -332,6 +333,11 @@ export const UI_COPY = {
       hi: 'Projects, education, certificates, moments, ya socials khojein...',
     },
     empty: {en: 'No matching records found for', hi: 'Koi matching result nahi mila:'},
+    emptyBody: {
+      en: 'Try a different keyword like HinglishTube, MCA, Switzerland, or AccioJob.',
+      hi: 'Koi aur keyword try karein jaise HinglishTube, MCA, Switzerland, ya AccioJob.',
+    },
+    clearSearch: {en: 'Clear Search', hi: 'Search Saaf Karein'},
     navHint: {en: '↑↓ Navigate · Enter Open', hi: '↑↓ Chunein · Enter Kholein'},
     escHint: {en: 'Esc Close', hi: 'Esc Band Karein'},
     switchLight: {en: 'Switch to Light Mode', hi: 'Light Mode On Karein'},

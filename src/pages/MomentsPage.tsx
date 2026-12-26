@@ -1,4 +1,5 @@
-import {ArrowLeft} from 'lucide-react';
+import {ArrowLeft, Images} from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
 import {useMemo, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {MediaFrame} from '../components/MediaFrame';
@@ -96,30 +97,56 @@ export function MomentsPage({onInspectMedia}: MomentsPageProps) {
       </div>
 
       {/* Gallery Grid: 1-col Mobile -> 2-col Tablet -> 3-col Desktop */}
-      {filteredMoments.length === 0 ? (
-        <div className="editorial-card mt-10 p-8 text-center sm:mt-12 sm:p-12">
-          <p className="font-serif-editorial text-2xl font-bold text-[var(--text-primary)]">
-            {t(UI_COPY.momentsPage.emptyTitle)}
-          </p>
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            {t(UI_COPY.momentsPage.emptyBody)}
-          </p>
-        </div>
-      ) : (
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
-          {filteredMoments.map((item, idx) => (
-            <Reveal key={item.id} delayMs={Math.min(idx * 55, 280)}>
-              <MediaFrame
-                media={item}
-                onInspect={onInspectMedia}
-                aspectClass="aspect-[4/3]"
-                className="h-full"
-                lazy={idx > 2}
-              />
-            </Reveal>
-          ))}
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {filteredMoments.length === 0 ? (
+          <motion.div
+            key="moments-empty"
+            initial={{opacity: 0, y: 8}}
+            animate={{opacity: 1, y: 0}}
+            exit={{opacity: 0, y: -4}}
+            transition={{duration: 0.22, ease: [0.22, 1, 0.36, 1]}}
+            className="editorial-card mt-10 flex flex-col items-center justify-center p-10 text-center sm:mt-12 sm:p-14"
+          >
+            <div className="flex h-12 w-12 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-secondary)] text-[var(--brand-primary)]">
+              <Images className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <p className="font-serif-editorial mt-4 text-2xl font-bold text-[var(--text-primary)]">
+              {t(UI_COPY.momentsPage.emptyTitle)}
+            </p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+              {t(UI_COPY.momentsPage.emptyBody)}
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('All')}
+              className="focus-editorial mt-6 inline-flex min-h-[44px] cursor-pointer items-center bg-[var(--brand-primary)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]"
+            >
+              {t(UI_COPY.momentsPage.resetFilter)}
+            </button>
+          </motion.div>
+        ) : (
+          <motion.div
+            key={selectedCategory}
+            initial={{opacity: 0, y: 6}}
+            animate={{opacity: 1, y: 0}}
+            exit={{opacity: 0}}
+            transition={{duration: 0.22, ease: [0.22, 1, 0.36, 1]}}
+            className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]"
+          >
+            {filteredMoments.map((item, idx) => (
+              <Reveal key={item.id} delayMs={Math.min(idx * 55, 280)}>
+                <MediaFrame
+                  media={item}
+                  onInspect={onInspectMedia}
+                  aspectClass="aspect-[4/3]"
+                  className="h-full"
+                  lazy={idx > 2}
+                />
+              </Reveal>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

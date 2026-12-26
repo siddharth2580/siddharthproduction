@@ -49,12 +49,16 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
             muted
             loop
             playsInline
+            preload="metadata"
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
           <img
             src={HERO_FEATURED_MEDIA.src}
             alt={t(HERO_FEATURED_MEDIA.title)}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -171,70 +175,72 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
             </div>
           </Reveal>
 
-          {/* Responsive Editorial Grid: 1-col Mobile -> 2-col Tablet -> 4-col Desktop */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[30px]">
-            {/* Flagship Card: PRJ-02 HinglishTube inside Browser Frame */}
-            {flagshipProject && (
-              <Reveal delayMs={60} className="sm:col-span-2 lg:col-span-2">
-                <article className="editorial-card editorial-card-interactive group flex h-full flex-col overflow-hidden border-t-2 border-t-[var(--brand-primary)]">
-                  <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-3.5 sm:p-5">
-                    <BrowserMockupFrame
-                      screenshotSrc={flagshipProject.screenshotSrc || flagshipProject.media.src}
-                      addressLabel={flagshipProject.displayDomain || 'hinglishtube.vercel.app'}
-                      liveUrl={flagshipProject.liveUrl}
-                      alt={flagshipProject.title}
-                      badgeText={t(flagshipProject.media.badge)}
-                      aspectClass="aspect-[16/10]"
-                      onClick={() => onSelectProject(flagshipProject)}
-                    />
+          {/* Row 1 — Full-Width Featured Spotlight (HinglishTube / PRJ-02) */}
+          {flagshipProject && (
+            <Reveal delayMs={60}>
+              <article className="editorial-card editorial-card-interactive group overflow-hidden border-t-2 border-t-[var(--brand-primary)]">
+                <div className="grid grid-cols-1 items-center lg:grid-cols-12">
+                  {/* 7 Cols — Browser Screenshot Preview */}
+                  <div className="flex min-w-0 items-center border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 lg:col-span-7 lg:self-stretch lg:border-b-0 lg:p-7">
+                    <div className="w-full">
+                      <BrowserMockupFrame
+                        screenshotSrc={flagshipProject.screenshotSrc || flagshipProject.media.src}
+                        addressLabel={flagshipProject.displayDomain || 'hinglishtube.vercel.app'}
+                        liveUrl={flagshipProject.liveUrl}
+                        alt={flagshipProject.title}
+                        badgeText={t(flagshipProject.media.badge)}
+                        aspectClass="aspect-[16/10]"
+                        lazy
+                        onClick={() => onSelectProject(flagshipProject)}
+                      />
+                    </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 md:p-8">
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                        <span className="font-mono-editorial font-medium text-[var(--brand-primary)] tabular-nums">
-                          {flagshipProject.id} · {t(flagshipProject.category)}
-                        </span>
-                        <span className="font-mono-editorial tabular-nums">
-                          {t(flagshipProject.status)} · {flagshipProject.year}
-                        </span>
-                      </div>
-
-                      <h3 className="font-serif-editorial mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(flagshipProject)}
-                          className="focus-editorial cursor-pointer text-left"
-                        >
-                          <span className="headline-underline">{flagshipProject.title}</span>
-                        </button>
-                      </h3>
-
-                      {flagshipProject.tagline && (
-                        <p className="font-serif-editorial mt-1 text-sm italic text-[var(--brand-primary)]">
-                          {t(flagshipProject.tagline)}
-                        </p>
-                      )}
-
-                      <p className="type-body mt-3 text-[var(--text-secondary)]">
-                        {t(flagshipProject.description)}
-                      </p>
-
-                      {flagshipProject.dossier && (
-                        <p className="mt-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                          <span className="font-semibold text-[var(--text-primary)]">
-                            {t(UI_COPY.home.capabilitiesLabel)}
-                          </span>{' '}
-                          {t(UI_COPY.home.hinglishTubeCapsSummary)}
-                        </p>
-                      )}
-
-                      <p className="font-mono-editorial wrap-anywhere mt-4 text-xs leading-relaxed text-[var(--text-primary)]">
-                        {flagshipProject.stack.join(' · ')}
-                      </p>
+                  {/* 5 Cols — Details & Actions */}
+                  <div className="min-w-0 p-5 sm:p-7 lg:col-span-5 lg:p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                      <span className="font-mono-editorial font-medium text-[var(--brand-primary)] tabular-nums">
+                        {flagshipProject.id} · {t(flagshipProject.category)}
+                      </span>
+                      <span className="font-mono-editorial tabular-nums">
+                        {t(flagshipProject.status)} · {flagshipProject.year}
+                      </span>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5 sm:mt-7">
+                    <h3 className="font-serif-editorial mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(flagshipProject)}
+                        className="focus-editorial cursor-pointer text-left"
+                      >
+                        <span className="headline-underline">{flagshipProject.title}</span>
+                      </button>
+                    </h3>
+
+                    {flagshipProject.tagline && (
+                      <p className="font-serif-editorial mt-1 text-sm italic text-[var(--brand-primary)]">
+                        {t(flagshipProject.tagline)}
+                      </p>
+                    )}
+
+                    <p className="type-body mt-3 text-[var(--text-secondary)]">
+                      {t(flagshipProject.description)}
+                    </p>
+
+                    {flagshipProject.dossier && (
+                      <p className="mt-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {t(UI_COPY.home.capabilitiesLabel)}
+                        </span>{' '}
+                        {t(UI_COPY.home.hinglishTubeCapsSummary)}
+                      </p>
+                    )}
+
+                    <p className="font-mono-editorial wrap-anywhere mt-4 text-xs leading-relaxed text-[var(--text-primary)]">
+                      {flagshipProject.stack.join(' · ')}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
                       <a
                         href={flagshipProject.liveUrl}
                         target="_blank"
@@ -262,39 +268,40 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       </a>
                     </div>
                   </div>
-                </article>
-              </Reveal>
-            )}
+                </div>
+              </article>
+            </Reveal>
+          )}
 
-            {/* 2 Supporting Editorial Cards (Side-by-side 2-col on Tablet, 1-col each on Desktop) */}
+          {/* Row 2 — Equal 2-Column Highlight Grid */}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-8 lg:gap-8">
             {EDITORIAL_HIGHLIGHTS.map((card, idx) => (
-              <Reveal key={card.id} delayMs={120 + idx * 70} className="lg:col-span-1">
+              <Reveal key={card.id} delayMs={120 + idx * 70} className="flex h-full min-w-0">
                 <Link
                   to={card.to}
-                  className="editorial-card editorial-card-interactive focus-editorial group flex h-full flex-col overflow-hidden"
+                  className="editorial-card editorial-card-interactive focus-editorial group flex h-full w-full flex-col overflow-hidden"
                 >
-                  <div className="overflow-hidden bg-[var(--bg-secondary)]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--bg-secondary)]">
                     <img
                       src={card.media.src}
                       alt={t(card.title)}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
-                      className="editorial-media-zoom aspect-[4/3] w-full object-cover"
+                      className="editorial-media-zoom h-full w-full object-cover"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                    <div>
-                      <p className="font-mono-editorial text-[11px] font-medium tracking-[0.12em] text-[var(--brand-primary)] uppercase">
-                        {t(card.kicker)}
-                      </p>
-                      <h3 className="font-serif-editorial mt-2.5 text-xl font-bold text-[var(--text-primary)]">
-                        <span className="headline-underline">{t(card.title)}</span>
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                        {t(card.summary)}
-                      </p>
-                    </div>
-                    <span className="mt-5 inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[var(--accent-link)]">
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="font-mono-editorial text-[11px] font-medium tracking-[0.12em] text-[var(--brand-primary)] uppercase">
+                      {t(card.kicker)}
+                    </p>
+                    <h3 className="font-serif-editorial mt-2 text-xl leading-snug font-bold text-[var(--text-primary)] sm:text-2xl">
+                      <span className="headline-underline">{t(card.title)}</span>
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {t(card.summary)}
+                    </p>
+                    <span className="mt-auto inline-flex min-h-[36px] items-center gap-1.5 pt-4 text-xs font-semibold text-[var(--accent-link)]">
                       <span>{t(card.ctaLabel)}</span>
                       <ArrowRight
                         className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
@@ -310,7 +317,7 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
           {/* Companion Active Project Strip (PRJ-01: Startup Landing Page) */}
           {secondaryProjects.length > 0 && (
             <Reveal delayMs={180}>
-              <div className="mt-7 space-y-4 sm:mt-8">
+              <div className="mt-6 space-y-4 lg:mt-8">
                 {secondaryProjects.map((project) => (
                   <div
                     key={project.id}
@@ -421,6 +428,7 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       alt={t(split.title)}
                       badgeText={t(split.media.badge)}
                       aspectClass="aspect-[4/3]"
+                      lazy
                       onClick={
                         flagshipProject ? () => onSelectProject(flagshipProject) : undefined
                       }
@@ -431,7 +439,7 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       onInspect={onInspectMedia}
                       aspectClass="aspect-[4/3]"
                       showCaption={false}
-                      lazy={false}
+                      lazy
                     />
                   )}
                 </div>

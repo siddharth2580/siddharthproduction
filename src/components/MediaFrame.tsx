@@ -52,6 +52,7 @@ export function MediaFrame({
           src={media.src}
           alt={titleText}
           loading={lazy ? 'lazy' : 'eager'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="editorial-media-zoom h-full w-full object-cover"
@@ -79,6 +80,7 @@ export function MediaFrame({
           src={media.poster}
           alt={titleText}
           loading={lazy ? 'lazy' : 'eager'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setPosterFailed(true)}
           className="editorial-media-zoom h-full w-full object-cover"

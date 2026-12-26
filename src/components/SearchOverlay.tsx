@@ -1,4 +1,4 @@
-import {ArrowUpRight, CornerDownLeft, Search, X} from 'lucide-react';
+import {ArrowUpRight, CornerDownLeft, Search, SearchX, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
@@ -44,6 +44,7 @@ export function SearchOverlay({
   onInspectMedia,
 }: SearchOverlayProps) {
   const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const navigate = useNavigate();
@@ -228,8 +229,19 @@ export function SearchOverlay({
     toggleLang,
   ]);
 
+  useEffect(() => {
+    if (!query.trim()) {
+      setDebouncedQuery('');
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 160);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     if (!q) return items;
     return items.filter(
       (item) =>
@@ -238,11 +250,12 @@ export function SearchOverlay({
         item.group.toLowerCase().includes(q) ||
         item.keywords.toLowerCase().includes(q),
     );
-  }, [items, query]);
+  }, [items, debouncedQuery]);
 
   useEffect(() => {
     if (isOpen) {
       setQuery('');
+      setDebouncedQuery('');
       setSelectedIndex(0);
       const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
       return () => window.clearTimeout(timer);
@@ -251,7 +264,14 @@ export function SearchOverlay({
 
   useEffect(() => {
     setSelectedIndex(0);
-  }, [query]);
+  }, [debouncedQuery]);
+
+  const handleClearQuery = () => {
+    setQuery('');
+    setDebouncedQuery('');
+    setSelectedIndex(0);
+    inputRef.current?.focus();
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -324,10 +344,20 @@ export function SearchOverlay({
                 className="min-h-[44px] w-full min-w-0 bg-transparent text-base text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none"
                 aria-label="Search Siddharth Production"
               />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearQuery}
+                  className="focus-editorial inline-flex min-h-[36px] shrink-0 cursor-pointer items-center px-2.5 font-mono-editorial text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+                  aria-label={t(UI_COPY.search.clearSearch)}
+                >
+                  {t(UI_COPY.search.clearSearch)}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onClose}
-                className="focus-editorial flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
+                className="focus-editorial flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)]"
                 aria-label="Close Search Overlay"
               >
                 <X className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -336,10 +366,23 @@ export function SearchOverlay({
 
             <div className="flex-1 overflow-y-auto overscroll-contain divide-y divide-[var(--border-hairline)]">
               {filteredItems.length === 0 ? (
-                <div className="px-6 py-12 text-center">
-                  <p className="text-sm text-[var(--text-secondary)]">
-                    {t(UI_COPY.search.empty)} &ldquo;{query}&rdquo;.
+                <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-secondary)] text-[var(--brand-primary)]">
+                    <SearchX className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <p className="font-serif-editorial mt-4 text-xl font-semibold text-[var(--text-primary)]">
+                    {t(UI_COPY.search.empty)} &ldquo;{debouncedQuery.trim()}&rdquo;
                   </p>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {t(UI_COPY.search.emptyBody)}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleClearQuery}
+                    className="focus-editorial mt-6 inline-flex min-h-[44px] cursor-pointer items-center border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                  >
+                    {t(UI_COPY.search.clearSearch)}
+                  </button>
                 </div>
               ) : (
                 filteredItems.map((item, idx) => {

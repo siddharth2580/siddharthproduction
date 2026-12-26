@@ -187,9 +187,9 @@ export function ProjectsPage({onSelectProject, onInspectMedia}: ProjectsPageProp
                 <MediaFrame
                   media={project.media}
                   onInspect={onInspectMedia}
-                  aspectClass="aspect-[4/3] md:aspect-auto md:h-full"
+                  aspectClass="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[220px]"
                   showCaption={false}
-                  lazy={false}
+                  lazy
                   className="h-full border-0 shadow-none"
                 />
               </div>

@@ -1,6 +1,6 @@
-import {ArrowUpRight, ShieldCheck, X} from 'lucide-react';
+import {ArrowUpRight, Globe, ShieldCheck, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {useLanguage} from '../context/LanguageContext';
 import {UI_COPY, type ProjectItem} from '../data/universeData';
 import {BrowserMockupFrame} from './BrowserMockupFrame';
@@ -12,6 +12,11 @@ interface ProjectModalProps {
 
 export function ProjectModal({project, onClose}: ProjectModalProps) {
   const {t} = useLanguage();
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [project?.id]);
 
   useEffect(() => {
     if (!project) return;
@@ -86,13 +91,27 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 />
               </div>
             ) : (
-              <div className="relative max-h-[260px] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)]">
-                <img
-                  src={project.media.src}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="h-[220px] w-full object-cover sm:h-[240px] md:h-[260px]"
-                />
+              <div className="relative aspect-[16/9] max-h-[280px] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)]">
+                {!imgFailed && project.media.src ? (
+                  <img
+                    src={project.media.src}
+                    alt={project.title}
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[var(--bg-secondary)] via-[var(--bg-primary)] to-[var(--bg-sandstone)]/35 p-6 text-center">
+                    <div className="flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-primary)] text-[var(--brand-primary)]">
+                      <Globe className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <p className="font-serif-editorial mt-3 text-lg font-semibold text-[var(--text-primary)]">
+                      {project.title}
+                    </p>
+                  </div>
+                )}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121214]/65 to-transparent"

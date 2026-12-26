@@ -120,13 +120,14 @@ export function MediaLightbox({media, onClose}: MediaLightboxProps) {
             {/* Viewport */}
             <div className="relative bg-[#121214]">
               {showImage && (
-                <div className="relative flex max-h-[56dvh] items-center justify-center overflow-hidden sm:max-h-[60dvh]">
+                <div className="relative aspect-[4/3] max-h-[56dvh] w-full overflow-hidden bg-[#121214] sm:max-h-[60dvh]">
                   <img
                     src={media.src}
                     alt={titleText}
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="max-h-[56dvh] w-full object-contain sm:max-h-[60dvh]"
+                    className="h-full w-full object-contain"
                   />
                   <button
                     type="button"
@@ -211,13 +212,14 @@ export function MediaLightbox({media, onClose}: MediaLightboxProps) {
               )}
 
               {showPosterFallback && (
-                <div className="relative flex max-h-[56dvh] items-center justify-center overflow-hidden sm:max-h-[60dvh]">
+                <div className="relative aspect-[4/3] max-h-[56dvh] w-full overflow-hidden bg-[#121214] sm:max-h-[60dvh]">
                   <img
                     src={media.poster}
                     alt={titleText}
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="max-h-[56dvh] w-full object-contain sm:max-h-[60dvh]"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               )}
