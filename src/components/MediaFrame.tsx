@@ -11,6 +11,8 @@ interface MediaFrameProps {
   showCaption?: boolean;
   lazy?: boolean;
   badgeText?: string;
+  objectFit?: 'cover' | 'contain';
+  bgClassName?: string;
 }
 
 export function MediaFrame({
@@ -21,6 +23,8 @@ export function MediaFrame({
   showCaption = true,
   lazy = true,
   badgeText,
+  objectFit = 'cover',
+  bgClassName = 'bg-[var(--bg-secondary)]',
 }: MediaFrameProps) {
   const {t} = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
@@ -45,8 +49,13 @@ export function MediaFrame({
   const isClickable = Boolean(onInspect);
   const isInteractiveVideoCard = showVideo;
 
+  const imgFitClass =
+    objectFit === 'contain'
+      ? 'h-full w-full object-contain p-5 sm:p-7'
+      : 'editorial-media-zoom h-full w-full object-cover';
+
   const visualContent = (
-    <div className={`relative w-full overflow-hidden bg-[var(--bg-secondary)] ${aspectClass}`}>
+    <div className={`relative w-full overflow-hidden ${bgClassName} ${aspectClass}`}>
       {showImage && (
         <img
           src={media.src}
@@ -55,7 +64,7 @@ export function MediaFrame({
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="editorial-media-zoom h-full w-full object-cover"
+          className={imgFitClass}
         />
       )}
 
@@ -105,7 +114,7 @@ export function MediaFrame({
         </div>
       )}
 
-      {!showVideo && (activeBadge || media.type === 'video') && (
+      {!showVideo && objectFit !== 'contain' && (activeBadge || media.type === 'video') && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121214]/70 via-[#121214]/25 to-transparent"

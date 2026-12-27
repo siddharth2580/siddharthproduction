@@ -68,7 +68,7 @@ export function SearchOverlay({
         group: 'Pages',
         label: `${t(UI_COPY.nav.projects)} — ${t(UI_COPY.projectsPage.title)}`,
         detail: 'Route: /projects',
-        keywords: 'projects builds hinglishtube startup landing page',
+        keywords: 'projects builds hinglishtube smriti startup landing page windows desktop assistant python',
         action: () => {
           navigate('/projects');
           onClose();
@@ -114,7 +114,7 @@ export function SearchOverlay({
       group: 'Projects',
       label: `${prj.id} — ${prj.title}`,
       detail: `${t(prj.category)} · ${prj.stack.join(' · ')}`,
-      keywords: `${prj.id} ${prj.title} ${prj.description.en} ${prj.stack.join(' ')} youtube notes byok gemini pdf`,
+      keywords: `${prj.id} ${prj.title} ${prj.tagline?.en ?? ''} ${prj.category.en} ${prj.description.en} ${prj.description.hi} ${prj.stack.join(' ')} ${prj.status.en}`,
       action: () => {
         onSelectProject(prj);
         onClose();

@@ -4,6 +4,7 @@ import {AnimatedCounter} from '../components/AnimatedCounter';
 import {BrowserMockupFrame} from '../components/BrowserMockupFrame';
 import {MediaFrame} from '../components/MediaFrame';
 import {Reveal} from '../components/Reveal';
+import {SmritiMockupFrame} from '../components/SmritiMockupFrame';
 import {useLanguage} from '../context/LanguageContext';
 import {
   EDITORIAL_HIGHLIGHTS,
@@ -175,24 +176,45 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
             </div>
           </Reveal>
 
-          {/* Row 1 — Full-Width Featured Spotlight (HinglishTube / PRJ-02) */}
+          {/* Row 1 — Full-Width Featured Spotlight (Smriti / PRJ-03) */}
           {flagshipProject && (
             <Reveal delayMs={60}>
               <article className="editorial-card editorial-card-interactive group overflow-hidden border-t-2 border-t-[var(--brand-primary)]">
                 <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-                  {/* 7 Cols — Browser Screenshot Preview */}
-                  <div className="flex min-w-0 items-center border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 lg:col-span-7 lg:self-stretch lg:border-b-0 lg:p-7">
+                  {/* 7 Cols — Sleek Preview Frame */}
+                  <div
+                    className={`flex min-w-0 items-center border-b border-[var(--border-hairline)] p-4 sm:p-6 lg:col-span-7 lg:self-stretch lg:border-b-0 lg:p-7 ${
+                      flagshipProject.smritiDossier
+                        ? 'bg-[#121215]'
+                        : 'bg-[var(--bg-secondary)]'
+                    }`}
+                  >
                     <div className="w-full">
-                      <BrowserMockupFrame
-                        screenshotSrc={flagshipProject.screenshotSrc || flagshipProject.media.src}
-                        addressLabel={flagshipProject.displayDomain || 'hinglishtube.vercel.app'}
-                        liveUrl={flagshipProject.liveUrl}
-                        alt={flagshipProject.title}
-                        badgeText={t(flagshipProject.media.badge)}
-                        aspectClass="aspect-[16/10]"
-                        lazy
-                        onClick={() => onSelectProject(flagshipProject)}
-                      />
+                      {flagshipProject.smritiDossier ? (
+                        <SmritiMockupFrame
+                          screenshotSrc={flagshipProject.screenshotSrc || flagshipProject.media.src}
+                          addressLabel={
+                            flagshipProject.displayDomain || 'github.com/siddharth2580/smriti'
+                          }
+                          repoUrl={flagshipProject.githubUrl}
+                          alt={flagshipProject.title}
+                          badgeText={t(flagshipProject.media.badge)}
+                          aspectClass="aspect-[16/10]"
+                          lazy
+                          onClick={() => onSelectProject(flagshipProject)}
+                        />
+                      ) : (
+                        <BrowserMockupFrame
+                          screenshotSrc={flagshipProject.screenshotSrc || flagshipProject.media.src}
+                          addressLabel={flagshipProject.displayDomain || 'hinglishtube.vercel.app'}
+                          liveUrl={flagshipProject.liveUrl}
+                          alt={flagshipProject.title}
+                          badgeText={t(flagshipProject.media.badge)}
+                          aspectClass="aspect-[16/10]"
+                          lazy
+                          onClick={() => onSelectProject(flagshipProject)}
+                        />
+                      )}
                     </div>
                   </div>
 
@@ -227,12 +249,14 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       {t(flagshipProject.description)}
                     </p>
 
-                    {flagshipProject.dossier && (
+                    {(flagshipProject.smritiDossier || flagshipProject.dossier) && (
                       <p className="mt-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                         <span className="font-semibold text-[var(--text-primary)]">
                           {t(UI_COPY.home.capabilitiesLabel)}
                         </span>{' '}
-                        {t(UI_COPY.home.hinglishTubeCapsSummary)}
+                        {flagshipProject.smritiDossier
+                          ? t(UI_COPY.home.smritiCapsSummary)
+                          : t(UI_COPY.home.hinglishTubeCapsSummary)}
                       </p>
                     )}
 
@@ -241,15 +265,27 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
-                      <a
-                        href={flagshipProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-editorial inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--brand-primary)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
-                      >
-                        <span>{t(UI_COPY.home.openLiveApp)}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                      {flagshipProject.liveUrl ? (
+                        <a
+                          href={flagshipProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="focus-editorial inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--brand-primary)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
+                        >
+                          <span>{t(UI_COPY.home.openLiveApp)}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a
+                          href={flagshipProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="focus-editorial inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--brand-primary)] px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
+                        >
+                          <span>{t(UI_COPY.home.viewOnGithub)}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                       <button
                         type="button"
                         onClick={() => onSelectProject(flagshipProject)}
@@ -257,15 +293,16 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       >
                         {t(UI_COPY.home.readDossier)}
                       </button>
-                      <a
-                        href={flagshipProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-editorial inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-semibold text-[var(--accent-link)] hover:underline whitespace-nowrap"
+                      <Link
+                        to="/projects"
+                        className="focus-editorial group/link inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-semibold text-[var(--accent-link)] hover:underline whitespace-nowrap"
                       >
-                        <span>{t(UI_COPY.home.githubRepo)}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                        <span>{t(UI_COPY.home.allProjectsLink)}</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -314,7 +351,7 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
             ))}
           </div>
 
-          {/* Companion Active Project Strip (PRJ-01: Startup Landing Page) */}
+          {/* Companion Active Project Strips (PRJ-03: Smriti & PRJ-01: Startup Landing Page) */}
           {secondaryProjects.length > 0 && (
             <Reveal delayMs={180}>
               <div className="mt-6 space-y-4 lg:mt-8">
@@ -349,22 +386,30 @@ export function HomePage({onSelectProject, onInspectMedia}: HomePageProps) {
                       >
                         {t(UI_COPY.home.viewDetails)}
                       </button>
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-editorial inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--brand-primary)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
-                      >
-                        <span>{t(UI_COPY.home.liveSite)}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="focus-editorial inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--brand-primary)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
+                        >
+                          <span>{t(UI_COPY.home.liveSite)}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="focus-editorial inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-semibold text-[var(--accent-link)] hover:underline whitespace-nowrap"
+                        className={`focus-editorial inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-xs font-semibold transition-colors ${
+                          project.liveUrl
+                            ? 'px-2 text-[var(--accent-link)] hover:underline'
+                            : 'bg-[var(--brand-primary)] px-4 text-white hover:bg-[var(--brand-hover)]'
+                        }`}
                       >
-                        <span>{t(UI_COPY.home.github)}</span>
+                        <span>
+                          {project.liveUrl ? t(UI_COPY.home.github) : t(UI_COPY.home.githubRepo)}
+                        </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>

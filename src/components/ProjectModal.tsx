@@ -1,9 +1,10 @@
-import {ArrowUpRight, Globe, ShieldCheck, X} from 'lucide-react';
+import {ArrowUpRight, Check, Globe, ShieldCheck, Square, Terminal, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {useEffect, useState} from 'react';
 import {useLanguage} from '../context/LanguageContext';
 import {UI_COPY, type ProjectItem} from '../data/universeData';
 import {BrowserMockupFrame} from './BrowserMockupFrame';
+import {SmritiMockupFrame} from './SmritiMockupFrame';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -79,7 +80,18 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
             </div>
 
             {/* Lead Preview Visual */}
-            {project.screenshotSrc && project.displayDomain ? (
+            {project.smritiDossier ? (
+              <div className="border-b border-[var(--border-hairline)] bg-[#121215] p-4 sm:p-6 md:p-7">
+                <SmritiMockupFrame
+                  screenshotSrc={project.screenshotSrc || project.media.src}
+                  addressLabel={project.displayDomain || 'github.com/siddharth2580/smriti'}
+                  repoUrl={project.githubUrl}
+                  alt={project.title}
+                  badgeText={t(project.media.badge)}
+                  aspectClass="aspect-[16/9]"
+                />
+              </div>
+            ) : project.screenshotSrc && project.displayDomain ? (
               <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 md:p-7">
                 <BrowserMockupFrame
                   screenshotSrc={project.screenshotSrc}
@@ -91,7 +103,11 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 />
               </div>
             ) : (
-              <div className="relative aspect-[16/9] max-h-[280px] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)]">
+              <div
+                className={`relative aspect-[16/9] max-h-[280px] w-full overflow-hidden border-b border-[var(--border-hairline)] ${
+                  project.mediaFit === 'contain' ? 'bg-[#000000]' : 'bg-[var(--bg-secondary)]'
+                }`}
+              >
                 {!imgFailed && project.media.src ? (
                   <img
                     src={project.media.src}
@@ -100,22 +116,32 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover"
+                    className={
+                      project.mediaFit === 'contain'
+                        ? 'h-full w-full object-contain p-6 sm:p-10'
+                        : 'h-full w-full object-cover'
+                    }
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[var(--bg-secondary)] via-[var(--bg-primary)] to-[var(--bg-sandstone)]/35 p-6 text-center">
                     <div className="flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-primary)] text-[var(--brand-primary)]">
-                      <Globe className="h-5 w-5" aria-hidden="true" />
+                      {project.mediaFit === 'contain' ? (
+                        <Terminal className="h-5 w-5" aria-hidden="true" />
+                      ) : (
+                        <Globe className="h-5 w-5" aria-hidden="true" />
+                      )}
                     </div>
                     <p className="font-serif-editorial mt-3 text-lg font-semibold text-[var(--text-primary)]">
                       {project.title}
                     </p>
                   </div>
                 )}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121214]/65 to-transparent"
-                />
+                {project.mediaFit !== 'contain' && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121214]/65 to-transparent"
+                  />
+                )}
                 {project.media.badge && (
                   <div className="pointer-events-none absolute bottom-4 left-4 bg-[#121214]/85 px-3 py-1.5 backdrop-blur-xs sm:left-6 md:left-9">
                     <span className="font-mono-editorial text-[11px] font-medium tracking-[0.08em] text-white">
@@ -239,6 +265,152 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 </>
               )}
 
+              {/* Structured Smriti Dossier (Features Table, Setup Steps, Privacy, Roadmap) */}
+              {project.smritiDossier && (
+                <>
+                  {/* Features & Commands Table */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.featuresTableHeading)}
+                    </h3>
+                    <div className="mt-3.5 overflow-x-auto border border-[var(--border-hairline)]">
+                      <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+                        <thead className="bg-[var(--bg-secondary)] font-mono-editorial text-[11px] tracking-[0.08em] text-[var(--text-secondary)] uppercase">
+                          <tr className="border-b border-[var(--border-hairline)]">
+                            <th className="px-4 py-2.5 font-medium">{t(UI_COPY.modal.featureCol)}</th>
+                            <th className="px-4 py-2.5 font-medium">{t(UI_COPY.modal.englishCol)}</th>
+                            <th className="px-4 py-2.5 font-medium">{t(UI_COPY.modal.hinglishCol)}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border-hairline)]">
+                          {project.smritiDossier.features.map((row) => (
+                            <tr key={row.feature.en} className="bg-[var(--bg-primary)]">
+                              <td className="px-4 py-2.5 font-medium text-[var(--text-primary)]">
+                                {t(row.feature)}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono-editorial text-xs text-[var(--text-secondary)]">
+                                {row.english}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono-editorial text-xs text-[var(--brand-primary)]">
+                                {row.hinglish}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Setup Steps */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.setupHeading)}
+                    </h3>
+                    <div className="mt-3.5 space-y-3">
+                      {project.smritiDossier.setup.map((item) => (
+                        <div
+                          key={item.step}
+                          className="border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4"
+                        >
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="font-mono-editorial text-xs font-medium text-[var(--brand-primary)] tabular-nums">
+                              {item.step}
+                            </span>
+                            <p className="font-serif-editorial text-base font-semibold text-[var(--text-primary)]">
+                              {t(item.title)}
+                            </p>
+                          </div>
+                          {item.command && (
+                            <pre className="mt-2.5 overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-primary)] p-3 font-mono-editorial text-xs leading-relaxed text-[var(--text-primary)]">
+                              <code>{item.command}</code>
+                            </pre>
+                          )}
+                          {item.note && (
+                            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                              {t(item.note)}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Privacy Note */}
+                  <div className="mt-7 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-5">
+                    <div className="flex items-start gap-3">
+                      <ShieldCheck
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h3 className="font-mono-editorial text-[11px] font-medium tracking-[0.14em] text-[var(--brand-primary)] uppercase">
+                          {t(UI_COPY.modal.privacyNoteHeading)}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                          {t(project.smritiDossier.privacy)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Roadmap */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.roadmapHeading)}
+                    </h3>
+                    <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {project.smritiDossier.roadmap.map((item) => (
+                        <li
+                          key={item.label.en}
+                          className="flex items-center gap-2.5 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-sm"
+                        >
+                          {item.done ? (
+                            <Check
+                              className="h-4 w-4 shrink-0 text-[var(--brand-primary)]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Square
+                              className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span
+                            className={
+                              item.done
+                                ? 'font-medium text-[var(--text-primary)]'
+                                : 'text-[var(--text-secondary)]'
+                            }
+                          >
+                            {t(item.label)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
+
+              {/* Standalone Privacy Note (for projects without full dossier) */}
+              {!project.dossier && !project.smritiDossier && project.privacyNote && (
+                <div className="mt-7 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-5">
+                  <div className="flex items-start gap-3">
+                    <ShieldCheck
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3 className="font-mono-editorial text-[11px] font-medium tracking-[0.14em] text-[var(--brand-primary)] uppercase">
+                        {t(UI_COPY.modal.privacyNoteHeading)}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {t(project.privacyNote)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Key Capabilities */}
               <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
                 <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
@@ -272,22 +444,30 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               {/* Direct External Actions */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-6">
                 <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-editorial inline-flex min-h-[44px] items-center gap-2 bg-[var(--brand-primary)] px-6 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
-                  >
-                    <span>{t(UI_COPY.home.openLiveApp)}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-editorial inline-flex min-h-[44px] items-center gap-2 bg-[var(--brand-primary)] px-6 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] whitespace-nowrap"
+                    >
+                      <span>{t(UI_COPY.home.openLiveApp)}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-editorial inline-flex min-h-[44px] items-center gap-2 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] whitespace-nowrap"
+                    className={`focus-editorial inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-xs font-semibold transition-colors ${
+                      project.liveUrl
+                        ? 'border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-5 text-[var(--text-primary)] hover:border-[var(--brand-primary)]'
+                        : 'bg-[var(--brand-primary)] px-6 text-white hover:bg-[var(--brand-hover)]'
+                    }`}
                   >
-                    <span>{t(UI_COPY.home.githubRepo)}</span>
+                    <span>
+                      {project.liveUrl ? t(UI_COPY.home.githubRepo) : t(UI_COPY.home.viewOnGithub)}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>

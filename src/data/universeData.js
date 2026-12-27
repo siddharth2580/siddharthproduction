@@ -4,14 +4,13 @@
  * ============================================================================
  * Single source of truth for:
  * - Bilingual UI strings & page copy (`en`: English, `hi`: natural Roman Hinglish)
- * - Active Projects: HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)
+ * - Active Projects: HinglishTube (PRJ-02), Smriti (PRJ-03) & Startup Landing Page (PRJ-01)
  * - Exact Education & Certifications records with Google Drive links
  * - Verified Social Links & Multi-country Moments Gallery
  *
- * HOW TO ADD THE REAL HINGLISHTUBE SCREENSHOT:
- * Place your screenshot PNG at `public/images/hinglishtube.png`.
- * The app automatically loads `/images/hinglishtube.png` inside the editorial
- * browser frame and falls back cleanly if the file is not yet placed.
+ * HOW TO ADD SCREENSHOTS:
+ * - HinglishTube: `public/images/hinglishtube.png` (loaded inside BrowserMockupFrame)
+ * - Smriti: `public/images/smriti-bar.png` (loaded with clean fallback frame if missing)
  * ============================================================================
  */
 
@@ -53,6 +52,27 @@
  */
 
 /**
+ * @typedef {Object} SmritiFeatureRow
+ * @property {LocalizedText} feature
+ * @property {string} english
+ * @property {string} hinglish
+ */
+
+/**
+ * @typedef {Object} SmritiRoadmapItem
+ * @property {LocalizedText} label
+ * @property {boolean} done
+ */
+
+/**
+ * @typedef {Object} SmritiDossier
+ * @property {SmritiFeatureRow[]} features
+ * @property {{step: string, title: LocalizedText, command?: string, note?: LocalizedText}[]} setup
+ * @property {LocalizedText} privacy
+ * @property {SmritiRoadmapItem[]} roadmap
+ */
+
+/**
  * @typedef {Object} ProjectItem
  * @property {string} id
  * @property {boolean} [featured]
@@ -64,12 +84,15 @@
  * @property {string[]} stack
  * @property {string} year
  * @property {LocalizedText} status
- * @property {string} liveUrl
+ * @property {string} [liveUrl]
  * @property {string} githubUrl
  * @property {string} [screenshotSrc]
  * @property {string} [displayDomain]
+ * @property {'cover' | 'contain'} [mediaFit]
+ * @property {LocalizedText} [privacyNote]
  * @property {LocalizedText[]} highlights
  * @property {ProjectDossier} [dossier]
+ * @property {SmritiDossier} [smritiDossier]
  * @property {MediaAsset} media
  */
 
@@ -203,10 +226,15 @@ export const UI_COPY = {
     },
     allProjectsLink: {en: 'All Active Projects', hi: 'Saare Active Projects'},
     capabilitiesLabel: {en: 'Capabilities:', hi: 'Features:'},
+    smritiCapsSummary: {
+      en: 'Floating Command Bar · App, Website & Folder Launcher · Smart App Matching · PC & RAM Monitor · Terminal Live Mode',
+      hi: 'Floating Command Bar · App, Website & Folder Launcher · Smart App Matching · PC & RAM Monitor · Terminal Live Mode',
+    },
     hinglishTubeCapsSummary: {
       en: 'Short & Long Video Modes · BYOK (Gemini, OpenAI, Anthropic, OpenRouter, Groq) · Live SSE Streaming · Markdown, TXT & PDF Export',
       hi: 'Short & Long Video Modes · BYOK (Gemini, OpenAI, Anthropic, OpenRouter, Groq) · Live SSE Streaming · Markdown, TXT & PDF Export',
     },
+    viewOnGithub: {en: 'View on GitHub', hi: 'GitHub Par Dekhein'},
     openLiveApp: {en: 'Open Live App', hi: 'Live App Kholein'},
     readDossier: {en: 'Read Dossier', hi: 'Poori Details'},
     githubRepo: {en: 'GitHub Repository', hi: 'GitHub Repository'},
@@ -218,8 +246,8 @@ export const UI_COPY = {
   projectsPage: {
     title: {en: 'Active Builds & Projects', hi: 'Active Builds Aur Projects'},
     subtitle: {
-      en: 'Shipped web applications and interfaces by Siddharth Sharma, led by HinglishTube (PRJ-02) alongside Startup Landing Page (PRJ-01).',
-      hi: 'Siddharth Sharma dwara banaye gaye live web apps aur interfaces — sabse aage HinglishTube (PRJ-02), saath mein Startup Landing Page (PRJ-01).',
+      en: 'Shipped desktop tools, web applications, and interfaces by Siddharth Sharma—featuring Smriti (PRJ-03), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01).',
+      hi: 'Siddharth Sharma dwara banaye gaye desktop tools, web apps, aur interfaces — Smriti (PRJ-03), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01).',
     },
     dualModesLabel: {en: 'Dual Processing Modes', hi: 'Do Processing Modes'},
     dualModesText: {
@@ -234,15 +262,15 @@ export const UI_COPY = {
     },
     openDossier: {en: 'Open Project Dossier', hi: 'Project Dossier Kholein'},
     liveUrl: {en: 'Live URL', hi: 'Live URL'},
-    openSlotKicker: {en: 'PRJ-03 · Open Slot', hi: 'PRJ-03 · Agla Slot'},
+    openSlotKicker: {en: 'PRJ-04 · Open Slot', hi: 'PRJ-04 · Agla Slot'},
     openSlotTitle: {en: 'Room for Upcoming Builds', hi: 'Aane Waale Builds Ke Liye Jagah'},
     openSlotBody: {
       en: 'Only live, verified projects are listed here. Future builds will appear in this space as they are completed and published.',
       hi: 'Yahan sirf live aur completed projects list kiye jaate hain. Naye builds complete aur publish hone par yahan add honge.',
     },
     activeCountLabel: {
-      en: '2 Active Builds · PRJ-02 & PRJ-01',
-      hi: '2 Active Builds · PRJ-02 Aur PRJ-01',
+      en: '3 Active Builds · PRJ-03, PRJ-02 & PRJ-01',
+      hi: '3 Active Builds · PRJ-03, PRJ-02 Aur PRJ-01',
     },
   },
   educationPage: {
@@ -288,8 +316,8 @@ export const UI_COPY = {
     stackKicker: {en: 'Verified Skills', hi: 'Verified Skills'},
     stackHeading: {en: 'Skills & Technical Stack', hi: 'Skills Aur Technical Stack'},
     stackSubtitle: {
-      en: 'Grounded in live projects (HinglishTube, Startup Landing Page) and ongoing MERN & GenAI coursework.',
-      hi: 'Live projects (HinglishTube, Startup Landing Page) aur ongoing MERN & GenAI coursework mein use hone waale real skills.',
+      en: 'Grounded in live projects (HinglishTube, Smriti, Startup Landing Page) and ongoing MERN & GenAI coursework.',
+      hi: 'Live projects (HinglishTube, Smriti, Startup Landing Page) aur ongoing MERN & GenAI coursework mein use hone waale real skills.',
     },
     insideKicker: {en: 'Inside the Site', hi: 'Site Ke Andar'},
     insideHeading: {en: 'What Lives Here', hi: 'Yahan Kya Milega'},
@@ -318,6 +346,16 @@ export const UI_COPY = {
       en: 'Privacy & Local Browser Storage',
       hi: 'Privacy Aur Local Browser Storage',
     },
+    privacyNoteHeading: {
+      en: 'Privacy Note',
+      hi: 'Privacy Note',
+    },
+    featuresTableHeading: {en: 'Features & Commands', hi: 'Features Aur Commands'},
+    featureCol: {en: 'Feature', hi: 'Feature'},
+    englishCol: {en: 'English', hi: 'English'},
+    hinglishCol: {en: 'Hinglish', hi: 'Hinglish'},
+    setupHeading: {en: 'Setup (Windows 11)', hi: 'Setup (Windows 11)'},
+    roadmapHeading: {en: 'Roadmap', hi: 'Roadmap'},
     keyCapabilities: {en: 'Key Capabilities', hi: 'Mukhya Features'},
     techStack: {en: 'Tech Stack', hi: 'Tech Stack'},
     escClose: {en: 'Esc to close', hi: 'Band karne ke liye Esc'},
@@ -334,8 +372,8 @@ export const UI_COPY = {
     },
     empty: {en: 'No matching records found for', hi: 'Koi matching result nahi mila:'},
     emptyBody: {
-      en: 'Try a different keyword like HinglishTube, MCA, Switzerland, or AccioJob.',
-      hi: 'Koi aur keyword try karein jaise HinglishTube, MCA, Switzerland, ya AccioJob.',
+      en: 'Try a different keyword like HinglishTube, Smriti, MCA, Switzerland, or AccioJob.',
+      hi: 'Koi aur keyword try karein jaise HinglishTube, Smriti, MCA, Switzerland, ya AccioJob.',
     },
     clearSearch: {en: 'Clear Search', hi: 'Search Saaf Karein'},
     navHint: {en: '↑↓ Navigate · Enter Open', hi: '↑↓ Chunein · Enter Kholein'},
@@ -407,8 +445,8 @@ export const UNIVERSE_IDENTITY = {
     hi: 'Projects, education milestones, aur duniya bhar ke journeys ek saath.',
   },
   missionStatement: {
-    en: 'A personal digital archive and studio bringing together active web builds—led by HinglishTube—academic milestones, and visual moments captured across different places.',
-    hi: 'Ek personal digital archive aur studio jahan active web builds—HinglishTube ke saath—education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
+    en: 'A personal digital archive and studio bringing together active software builds—led by Smriti and HinglishTube—academic milestones, and visual moments captured across different places.',
+    hi: 'Ek personal digital archive aur studio jahan active software builds—Smriti aur HinglishTube ke saath—education milestones, aur alag-alag jagahon ke visual moments ek saath milte hain.',
   },
   pullQuote: {
     en: '“Build things that work cleanly, keep exploring new places, and let the work speak for itself.”',
@@ -518,12 +556,12 @@ export const EDITORIAL_HIGHLIGHTS = [
 export const IMPACT_COUNTERS = [
   {
     id: 'cnt-projects',
-    target: 2,
+    target: 3,
     suffix: '',
     label: {en: 'Active Builds', hi: 'Active Builds'},
     detail: {
-      en: 'HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)',
-      hi: 'HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)',
+      en: 'Smriti (PRJ-03), HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)',
+      hi: 'Smriti (PRJ-03), HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)',
     },
   },
   {
@@ -571,8 +609,8 @@ export const SPLIT_SPOTLIGHTS = [
       hi: 'HinglishTube Aur Web Interfaces',
     },
     description: {
-      en: 'Led by HinglishTube (PRJ-02)—turning YouTube videos and transcripts into structured study notes in Roman Hinglish or English—alongside Startup Landing Page (PRJ-01).',
-      hi: 'Sabse aage hai HinglishTube (PRJ-02)—jo YouTube videos aur transcripts ko Roman Hinglish ya English study notes mein badalta hai—saath mein Startup Landing Page (PRJ-01).',
+      en: 'Led by HinglishTube (PRJ-02)—turning YouTube videos and transcripts into structured study notes—alongside Smriti (PRJ-03) for Windows 11 and Startup Landing Page (PRJ-01).',
+      hi: 'Sabse aage hai HinglishTube (PRJ-02)—YouTube videos aur transcripts ke structured study notes ke liye—saath mein Windows 11 ka Smriti (PRJ-03) aur Startup Landing Page (PRJ-01).',
     },
     ctaLabel: {en: 'Explore Projects', hi: 'Projects Dekhein'},
     to: '/projects',
@@ -642,9 +680,157 @@ export const SPLIT_SPOTLIGHTS = [
  */
 export const PROJECTS = [
   {
-    id: 'PRJ-02',
+    id: 'PRJ-03',
     featured: true,
-    category: {en: 'Flagship Build', hi: 'Flagship Build'},
+    category: {
+      en: 'Flagship Build',
+      hi: 'Flagship Build',
+    },
+    title: 'Smriti',
+    tagline: {
+      en: 'Your desktop, one sentence away.',
+      hi: 'Your desktop, one sentence away.',
+    },
+    description: {
+      en: 'A lightweight AI assistant for Windows 11 that understands English and Roman Hinglish—chat, open apps, websites, and folders, and check PC specs, RAM usage, and top apps via a floating command bar (bar.pyw) or terminal mode (smriti.py).',
+      hi: 'Windows 11 ke liye ek lightweight AI assistant jo English aur Roman Hinglish samajhta hai—floating command bar (bar.pyw) ya terminal mode (smriti.py) se chat karo, apps/sites/folders kholo, aur PC details, RAM usage ya top apps check karo.',
+    },
+    overview: {
+      en: 'Smriti is an open-source, zero-dependency Python 3 desktop assistant built for Windows 11. It understands natural English and Roman Hinglish commands from either a compact floating command bar (bar.pyw) or a terminal session (smriti.py), using local matching first and falling back to Google’s Gemini API when needed. Smriti replies in the language you use.',
+      hi: 'Smriti Windows 11 ke liye ek open-source, zero-dependency Python 3 desktop assistant hai. Ye chhote floating command bar (bar.pyw) ya terminal (smriti.py) se English aur Roman Hinglish commands samajhta hai—pehle local matching karta hai aur zaroorat padne par Google ke Gemini API ka use karta hai. Smriti usi bhasha mein reply karta hai jisme aap poochhte ho.',
+    },
+    stack: ['Python 3', 'Gemini API', 'Windows 11', 'Zero External Dependencies'],
+    year: '2026',
+    status: {en: 'Open Source', hi: 'Open Source'},
+    githubUrl: 'https://github.com/siddharth2580/smriti',
+    screenshotSrc: '/images/smriti-bar.png',
+    displayDomain: 'github.com/siddharth2580/smriti',
+    mediaFit: 'contain',
+    privacyNote: {
+      en: "Chat messages and basic PC details are sent to Google's Gemini API. If Smriti cannot match an app name, the list of installed app names is also sent so the AI can pick the right one. Never type passwords or private information.",
+      hi: "Chat messages aur basic PC details Google ke Gemini API ko bheji jaati hain. Agar Smriti kisi app ka naam match na kar paaye to installed app names ki list bhi bheji jaati hai. Passwords ya private info kabhi type na karein.",
+    },
+    smritiDossier: {
+      features: [
+        {
+          feature: {en: 'Chat', hi: 'Chat'},
+          english: 'who are you',
+          hinglish: 'tum kaun ho',
+        },
+        {
+          feature: {en: 'Open apps', hi: 'Apps kholna'},
+          english: 'open vs code',
+          hinglish: 'vs code khol de',
+        },
+        {
+          feature: {en: 'Open websites', hi: 'Websites kholna'},
+          english: 'open youtube',
+          hinglish: 'yt khol de',
+        },
+        {
+          feature: {en: 'Open folders', hi: 'Folders kholna'},
+          english: 'open downloads',
+          hinglish: 'downloads kholo',
+        },
+        {
+          feature: {en: 'PC details, RAM usage & top apps', hi: 'PC details, RAM usage aur top apps'},
+          english: 'pc',
+          hinglish: 'pc',
+        },
+      ],
+      setup: [
+        {
+          step: '01',
+          title: {en: 'Get a Gemini API key', hi: 'Gemini API key lein'},
+          note: {
+            en: 'Create a free API key from Google AI Studio (aistudio.google.com).',
+            hi: 'Google AI Studio (aistudio.google.com) se apni API key banayein.',
+          },
+        },
+        {
+          step: '02',
+          title: {en: 'Clone and save your key', hi: 'Repo clone karein aur key save karein'},
+          command: 'git clone https://github.com/siddharth2580/smriti.git\ncd smriti\nsetx GEMINI_API_KEY "your-api-key"',
+        },
+        {
+          step: '03',
+          title: {en: 'Run the floating command bar', hi: 'Floating command bar chalayein'},
+          command: 'py bar.pyw',
+          note: {
+            en: 'Drag the bar to move it. Press Esc to close it.',
+            hi: 'Bar ko drag karke move karein. Band karne ke liye Esc dabayein.',
+          },
+        },
+        {
+          step: '04',
+          title: {en: 'Terminal mode (optional)', hi: 'Terminal mode (optional)'},
+          command: 'py smriti.py',
+          note: {
+            en: 'Type live for a live view of RAM usage and top apps, or bye to exit.',
+            hi: 'RAM usage aur top apps live dekhne ke liye live type karein, ya bahar nikalne ke liye bye.',
+          },
+        },
+      ],
+      privacy: {
+        en: "Chat messages and basic PC details are sent to Google's Gemini API. If Smriti cannot match an app name, the list of installed app names is also sent so the AI can pick the right one. Never type passwords or private information.",
+        hi: "Chat messages aur basic PC details Google ke Gemini API ko bheji jaati hain. Agar Smriti kisi app ka naam match na kar paaye to installed app names ki list bhi bheji jaati hai taaki AI sahi app choose kar sake. Kabhi bhi passwords ya private info enter na karein.",
+      },
+      roadmap: [
+        {label: {en: 'Floating command bar', hi: 'Floating command bar'}, done: true},
+        {label: {en: 'App and website launcher', hi: 'App aur website launcher'}, done: true},
+        {label: {en: 'Smart app name matching', hi: 'Smart app name matching'}, done: true},
+        {label: {en: 'Screen understanding', hi: 'Screen understanding'}, done: false},
+        {label: {en: 'Voice input', hi: 'Voice input'}, done: false},
+        {
+          label: {
+            en: 'Permission-based mouse and keyboard control',
+            hi: 'Permission-based mouse aur keyboard control',
+          },
+          done: false,
+        },
+      ],
+    },
+    highlights: [
+      {
+        en: 'Floating command bar (bar.pyw) and interactive terminal mode (smriti.py) with live RAM and top apps view.',
+        hi: 'Floating command bar (bar.pyw) aur live RAM/top apps view ke saath terminal mode (smriti.py).',
+      },
+      {
+        en: 'Natural English and Roman Hinglish launcher for apps, websites, and folders—replying in the language you use.',
+        hi: 'Apps, websites aur folders kholne ke liye natural English aur Roman Hinglish support—usi bhasha mein reply karta hai.',
+      },
+      {
+        en: 'Smart local app matching with Gemini API fallback when an app name cannot be matched locally.',
+        hi: 'Pehle local smart app matching, aur match na hone par Gemini API fallback.',
+      },
+      {
+        en: 'Lightweight standard-library Python 3 build for Windows 11 with zero external pip dependencies.',
+        hi: 'Windows 11 ke liye zero external pip dependencies ke saath lightweight Python 3 build.',
+      },
+    ],
+    media: {
+      id: 'prj-03-preview',
+      type: 'image',
+      src: '/images/smriti-bar.png',
+      title: {
+        en: 'Smriti — Flagship Build (PRJ-03)',
+        hi: 'Smriti — Flagship Build (PRJ-03)',
+      },
+      caption: {
+        en: 'Lightweight Windows 11 AI assistant command bar (bar.pyw) built with Python 3 and Gemini API.',
+        hi: 'Python 3 aur Gemini API se bana lightweight Windows 11 AI assistant command bar (bar.pyw).',
+      },
+      category: 'Flagship Build',
+      country: 'Siddharth Production',
+      location: 'Windows 11 · GitHub',
+      date: '2026',
+      badge: {en: 'PRJ-03 · Flagship Build', hi: 'PRJ-03 · Flagship Build'},
+    },
+  },
+  {
+    id: 'PRJ-02',
+    featured: false,
+    category: {en: 'Web Build', hi: 'Web Build'},
     title: 'HinglishTube',
     tagline: {
       en: 'A product of Siddharth Production, built by Siddharth Sharma.',
@@ -731,18 +917,18 @@ export const PROJECTS = [
       type: 'image',
       src: '/images/hinglishtube.png',
       title: {
-        en: 'HinglishTube — Flagship Build (PRJ-02)',
-        hi: 'HinglishTube — Flagship Build (PRJ-02)',
+        en: 'HinglishTube — Study Notes Web App (PRJ-02)',
+        hi: 'HinglishTube — Study Notes Web App (PRJ-02)',
       },
       caption: {
         en: 'Turn YouTube videos and transcripts into structured Roman Hinglish or English study notes.',
         hi: 'YouTube videos aur transcripts se Roman Hinglish ya English mein structured study notes banayein.',
       },
-      category: 'Flagship Build',
+      category: 'Web Build',
       country: 'Siddharth Production',
       location: 'hinglishtube.vercel.app',
       date: '2026',
-      badge: {en: 'PRJ-02 · Flagship Build', hi: 'PRJ-02 · Flagship Build'},
+      badge: {en: 'PRJ-02 · Live Web App', hi: 'PRJ-02 · Live Web App'},
     },
   },
   {
@@ -1176,8 +1362,8 @@ export const ABOUT_STORY = {
       hi: 'Siddharth Production ek personal digital archive aur studio hai jo banaye gaye projects, padhai ke milestones, aur explore ki gayi jagahon ko ek saath laata hai—bina kisi ek label mein bandhe.',
     },
     {
-      en: 'Everything shown here reflects active, verified work: HinglishTube (PRJ-02), a YouTube-to-study-notes web application built by Siddharth Sharma; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
-      hi: 'Yahan jo bhi dikhta hai woh sab real aur active hai: HinglishTube (PRJ-02), Siddharth Sharma dwara banaya gaya YouTube-to-study-notes app; Startup Landing Page (PRJ-01); Chandigarh University mein MCA, AccioJob par ongoing MERN & GenAI training, aur Outskill va Udemy certificates; saath mein ek multi-country visual gallery.',
+      en: 'Everything shown here reflects active, verified work: HinglishTube (PRJ-02), a YouTube-to-study-notes web application built by Siddharth Sharma; Smriti (PRJ-03), an open-source Windows 11 desktop AI assistant; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
+      hi: 'Yahan jo bhi dikhta hai woh sab real aur active hai: HinglishTube (PRJ-02), Siddharth Sharma dwara banaya gaya YouTube-to-study-notes app; Smriti (PRJ-03), ek open-source Windows 11 desktop AI assistant; Startup Landing Page (PRJ-01); Chandigarh University mein MCA, AccioJob par ongoing MERN & GenAI training, aur Outskill va Udemy certificates; saath mein ek multi-country visual gallery.',
     },
   ],
 };
@@ -1207,6 +1393,7 @@ export const TECHNICAL_TOOLKIT = [
     items: [
       'Node.js',
       'Express.js',
+      'Python 3',
       'REST APIs',
       'Server-Sent Events (SSE)',
       'MongoDB (Coursework)',
@@ -1227,8 +1414,8 @@ export const UNIVERSE_PILLARS = [
     index: '01',
     title: {en: 'Active Builds', hi: 'Active Builds'},
     detail: {
-      en: 'Featuring HinglishTube (PRJ-02) and Startup Landing Page (PRJ-01), each with live deployments and open GitHub repositories.',
-      hi: 'HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)—dono live deployments aur GitHub repositories ke saath.',
+      en: 'Featuring Smriti (PRJ-03), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01), each with open GitHub repositories.',
+      hi: 'Smriti (PRJ-03), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01)—har ek open GitHub repository ke saath.',
     },
     to: '/projects',
     ctaLabel: {en: 'Open Projects', hi: 'Projects Kholein'},
@@ -1274,6 +1461,10 @@ export const FOOTER_DATA = {
   ],
   /** @type {FooterLinkItem[]} */
   highlightLinks: [
+    {
+      label: {en: 'Smriti', hi: 'Smriti'},
+      href: 'https://github.com/siddharth2580/smriti',
+    },
     {
       label: {en: 'HinglishTube', hi: 'HinglishTube'},
       href: 'https://hinglishtube.vercel.app',
