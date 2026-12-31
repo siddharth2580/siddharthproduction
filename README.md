@@ -58,4 +58,4 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Chrome Extension APIs. Hosted on
 
 ---
 
-© 2026 Siddharth Productions. All rights reserved.
+© 2027 Siddharth Productions. All rights reserved.
