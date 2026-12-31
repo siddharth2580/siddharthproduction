@@ -55,7 +55,3 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Chrome Extension APIs. Hosted on
 - **Reddit:** https://www.reddit.com/user/siddharthsharma01/
 - **Threads:** https://www.threads.com/@thesiddharth.in
 - **X (Twitter):** https://x.com/siddharth_in
-
----
-
-© 2027 Siddharth Productions. All rights reserved.
