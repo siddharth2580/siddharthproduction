@@ -209,7 +209,7 @@ export function Footer() {
         {/* Middle Hairline Divider & Bottom Metadata Row */}
         <div className="mt-12 border-t border-[var(--border-hairline)] pt-7 sm:mt-14">
           <div className="flex flex-col justify-between gap-3 text-xs leading-relaxed text-[var(--text-secondary)] md:flex-row md:items-center">
-            <p>{FOOTER_DATA.copyright}</p>
+            <p>© {new Date().getFullYear()} {FOOTER_DATA.brandTitle}. All rights reserved.</p>
             <p>{t(FOOTER_DATA.feedbackNote)}</p>
           </div>
         </div>

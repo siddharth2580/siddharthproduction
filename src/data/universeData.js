@@ -455,7 +455,7 @@ export const UNIVERSE_IDENTITY = {
   pullQuoteAuthor: 'SIDDHARTH PRODUCTION',
   githubHandle: 'siddharth2580',
   githubUrl: 'https://github.com/siddharth2580',
-  copyrightYear: 2026,
+  copyrightYear: new Date().getFullYear(),
 };
 
 /**
@@ -1480,7 +1480,7 @@ export const FOOTER_DATA = {
   ],
   /** @type {SocialLinkItem[]} */
   socialLinks: SOCIAL_LINKS,
-  copyright: '© 2026 Siddharth Production. All rights reserved.',
+  copyright: `© ${new Date().getFullYear()} Siddharth Production. All rights reserved.`,
   feedbackNote: {
     en: 'Want to connect or share feedback? Reach out on social media.',
     hi: 'Connect karna ya feedback dena chahte hain? Social media par sampark karein.',
