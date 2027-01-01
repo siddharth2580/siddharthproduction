@@ -4,6 +4,7 @@ import {BrowserMockupFrame} from '../components/BrowserMockupFrame';
 import {MediaFrame} from '../components/MediaFrame';
 import {Reveal} from '../components/Reveal';
 import {SmritiMockupFrame} from '../components/SmritiMockupFrame';
+import {VerityMockupFrame} from '../components/VerityMockupFrame';
 import {useLanguage} from '../context/LanguageContext';
 import {PROJECTS, UI_COPY, type MediaAsset, type ProjectItem} from '../data/universeData';
 
@@ -187,19 +188,33 @@ export function ProjectsPage({onSelectProject, onInspectMedia}: ProjectsPageProp
         </Reveal>
       )}
 
-      {/* Companion Active Builds: PRJ-02 (HinglishTube) & PRJ-01 (Startup Landing Page) */}
+      {/* Companion Active Builds: PRJ-04 (VERITY), PRJ-02 (HinglishTube) & PRJ-01 (Startup Landing Page) */}
       <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8">
         {otherProjects.map((project, idx) => (
           <Reveal key={project.id} delayMs={80 + idx * 70}>
             <article className="editorial-card editorial-card-interactive group grid grid-cols-1 overflow-hidden md:grid-cols-12">
               <div
                 className={`md:col-span-5 ${
-                  project.screenshotSrc && project.displayDomain
-                    ? 'flex items-center border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 md:border-b-0'
-                    : ''
+                  project.verityDossier
+                    ? 'flex items-center border-b border-[var(--border-hairline)] bg-[#121215] p-4 sm:p-6 md:border-b-0'
+                    : project.screenshotSrc && project.displayDomain
+                      ? 'flex items-center border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 sm:p-6 md:border-b-0'
+                      : ''
                 }`}
               >
-                {project.screenshotSrc && project.displayDomain ? (
+                {project.verityDossier ? (
+                  <VerityMockupFrame
+                    screenshotSrc={project.screenshotSrc || project.media.src}
+                    addressLabel={project.displayDomain || 'github.com/siddharth2580/VERITY'}
+                    repoUrl={project.githubUrl}
+                    alt={project.title}
+                    badgeText={t(project.media.badge)}
+                    aspectClass="aspect-[4/3]"
+                    lazy
+                    onClick={() => onSelectProject(project)}
+                    className="w-full"
+                  />
+                ) : project.screenshotSrc && project.displayDomain ? (
                   <BrowserMockupFrame
                     screenshotSrc={project.screenshotSrc}
                     addressLabel={project.displayDomain}
@@ -299,7 +314,26 @@ export function ProjectsPage({onSelectProject, onInspectMedia}: ProjectsPageProp
                     </div>
                   )}
 
-                  {!project.dossier && project.privacyNote && (
+                  {project.verityDossier && (
+                    <div className="mt-5 space-y-2.5 border-t border-[var(--border-hairline)] pt-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p>
+                        <strong className="font-semibold text-[var(--text-primary)]">
+                          {t(UI_COPY.modal.keyDocsHeading)}:
+                        </strong>{' '}
+                        <span className="font-mono-editorial wrap-anywhere">
+                          {project.verityDossier.keyDocs.map((d) => d.label).join(' · ')}
+                        </span>
+                      </p>
+                      <p>
+                        <strong className="font-semibold text-[var(--text-primary)]">
+                          {t(UI_COPY.modal.outOfScopeHeading)}:
+                        </strong>{' '}
+                        {t(project.verityDossier.outOfScope)}
+                      </p>
+                    </div>
+                  )}
+
+                  {!project.dossier && !project.verityDossier && project.privacyNote && (
                     <div className="mt-5 flex items-start gap-2.5 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                       <ShieldCheck
                         className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-primary)]"

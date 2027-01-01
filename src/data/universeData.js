@@ -4,13 +4,14 @@
  * ============================================================================
  * Single source of truth for:
  * - Bilingual UI strings & page copy (`en`: English, `hi`: natural Roman Hinglish)
- * - Active Projects: HinglishTube (PRJ-02), Smriti (PRJ-03) & Startup Landing Page (PRJ-01)
+ * - Active Projects: Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)
  * - Exact Education & Certifications records with Google Drive links
  * - Verified Social Links & Multi-country Moments Gallery
  *
  * HOW TO ADD SCREENSHOTS:
  * - HinglishTube: `public/images/hinglishtube.png` (loaded inside BrowserMockupFrame)
- * - Smriti: `public/images/smriti-bar.png` (loaded with clean fallback frame if missing)
+ * - Smriti: `public/images/smriti-bar.png` (loaded inside SmritiMockupFrame with fallback)
+ * - VERITY (optional gallery): `public/images/verity-diagnostic.png`, `public/images/verity-tests.png`, `public/images/verity-code.png`
  * ============================================================================
  */
 
@@ -73,6 +74,24 @@
  */
 
 /**
+ * @typedef {Object} VerityGalleryItem
+ * @property {string} id
+ * @property {string} src
+ * @property {LocalizedText} title
+ * @property {LocalizedText} caption
+ * @property {'diagnostic' | 'tests' | 'code'} fallbackKind
+ */
+
+/**
+ * @typedef {Object} VerityDossier
+ * @property {string[]} pipeline
+ * @property {{label: string, href: string, note: LocalizedText}[]} keyDocs
+ * @property {string[]} quickStartCommands
+ * @property {LocalizedText} outOfScope
+ * @property {VerityGalleryItem[]} gallery
+ */
+
+/**
  * @typedef {Object} ProjectItem
  * @property {string} id
  * @property {boolean} [featured]
@@ -93,6 +112,7 @@
  * @property {LocalizedText[]} highlights
  * @property {ProjectDossier} [dossier]
  * @property {SmritiDossier} [smritiDossier]
+ * @property {VerityDossier} [verityDossier]
  * @property {MediaAsset} media
  */
 
@@ -246,8 +266,8 @@ export const UI_COPY = {
   projectsPage: {
     title: {en: 'Active Builds & Projects', hi: 'Active Builds Aur Projects'},
     subtitle: {
-      en: 'Shipped desktop tools, web applications, and interfaces by Siddharth Sharma—featuring Smriti (PRJ-03), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01).',
-      hi: 'Siddharth Sharma dwara banaye gaye desktop tools, web apps, aur interfaces — Smriti (PRJ-03), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01).',
+      en: 'Shipped desktop tools, experimental compiler builds, web apps, and interfaces by Siddharth Sharma—featuring Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01).',
+      hi: 'Siddharth Sharma dwara banaye gaye desktop tools, compiler prototype, web apps, aur interfaces — Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01).',
     },
     dualModesLabel: {en: 'Dual Processing Modes', hi: 'Do Processing Modes'},
     dualModesText: {
@@ -262,15 +282,15 @@ export const UI_COPY = {
     },
     openDossier: {en: 'Open Project Dossier', hi: 'Project Dossier Kholein'},
     liveUrl: {en: 'Live URL', hi: 'Live URL'},
-    openSlotKicker: {en: 'PRJ-04 · Open Slot', hi: 'PRJ-04 · Agla Slot'},
+    openSlotKicker: {en: 'PRJ-05 · Open Slot', hi: 'PRJ-05 · Agla Slot'},
     openSlotTitle: {en: 'Room for Upcoming Builds', hi: 'Aane Waale Builds Ke Liye Jagah'},
     openSlotBody: {
       en: 'Only live, verified projects are listed here. Future builds will appear in this space as they are completed and published.',
       hi: 'Yahan sirf live aur completed projects list kiye jaate hain. Naye builds complete aur publish hone par yahan add honge.',
     },
     activeCountLabel: {
-      en: '3 Active Builds · PRJ-03, PRJ-02 & PRJ-01',
-      hi: '3 Active Builds · PRJ-03, PRJ-02 Aur PRJ-01',
+      en: '4 Active Builds · PRJ-03, PRJ-04, PRJ-02 & PRJ-01',
+      hi: '4 Active Builds · PRJ-03, PRJ-04, PRJ-02 Aur PRJ-01',
     },
   },
   educationPage: {
@@ -316,8 +336,8 @@ export const UI_COPY = {
     stackKicker: {en: 'Verified Skills', hi: 'Verified Skills'},
     stackHeading: {en: 'Skills & Technical Stack', hi: 'Skills Aur Technical Stack'},
     stackSubtitle: {
-      en: 'Grounded in live projects (HinglishTube, Smriti, Startup Landing Page) and ongoing MERN & GenAI coursework.',
-      hi: 'Live projects (HinglishTube, Smriti, Startup Landing Page) aur ongoing MERN & GenAI coursework mein use hone waale real skills.',
+      en: 'Grounded in live projects (Smriti, VERITY, HinglishTube, Startup Landing Page) and ongoing MERN & GenAI coursework.',
+      hi: 'Live projects (Smriti, VERITY, HinglishTube, Startup Landing Page) aur ongoing MERN & GenAI coursework mein use hone waale real skills.',
     },
     insideKicker: {en: 'Inside the Site', hi: 'Site Ke Andar'},
     insideHeading: {en: 'What Lives Here', hi: 'Yahan Kya Milega'},
@@ -356,6 +376,11 @@ export const UI_COPY = {
     hinglishCol: {en: 'Hinglish', hi: 'Hinglish'},
     setupHeading: {en: 'Setup (Windows 11)', hi: 'Setup (Windows 11)'},
     roadmapHeading: {en: 'Roadmap', hi: 'Roadmap'},
+    pipelineHeading: {en: 'Compiler Pipeline (V1)', hi: 'Compiler Pipeline (V1)'},
+    screenshotsHeading: {en: 'Code, Diagnostics & Test Snapshots', hi: 'Code, Diagnostics Aur Test Snapshots'},
+    quickStartHeading: {en: 'Quick Start (Windows)', hi: 'Quick Start (Windows)'},
+    keyDocsHeading: {en: 'Key Documentation', hi: 'Key Documentation'},
+    outOfScopeHeading: {en: 'Out of Scope (V1)', hi: 'Out of Scope (V1)'},
     keyCapabilities: {en: 'Key Capabilities', hi: 'Mukhya Features'},
     techStack: {en: 'Tech Stack', hi: 'Tech Stack'},
     escClose: {en: 'Esc to close', hi: 'Band karne ke liye Esc'},
@@ -372,8 +397,8 @@ export const UI_COPY = {
     },
     empty: {en: 'No matching records found for', hi: 'Koi matching result nahi mila:'},
     emptyBody: {
-      en: 'Try a different keyword like HinglishTube, Smriti, MCA, Switzerland, or AccioJob.',
-      hi: 'Koi aur keyword try karein jaise HinglishTube, Smriti, MCA, Switzerland, ya AccioJob.',
+      en: 'Try a different keyword like Smriti, VERITY, HinglishTube, MCA, Switzerland, or AccioJob.',
+      hi: 'Koi aur keyword try karein jaise Smriti, VERITY, HinglishTube, MCA, Switzerland, ya AccioJob.',
     },
     clearSearch: {en: 'Clear Search', hi: 'Search Saaf Karein'},
     navHint: {en: '↑↓ Navigate · Enter Open', hi: '↑↓ Chunein · Enter Kholein'},
@@ -556,12 +581,12 @@ export const EDITORIAL_HIGHLIGHTS = [
 export const IMPACT_COUNTERS = [
   {
     id: 'cnt-projects',
-    target: 3,
+    target: 4,
     suffix: '',
     label: {en: 'Active Builds', hi: 'Active Builds'},
     detail: {
-      en: 'Smriti (PRJ-03), HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)',
-      hi: 'Smriti (PRJ-03), HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)',
+      en: 'Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02) & Startup Landing Page (PRJ-01)',
+      hi: 'Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02) aur Startup Landing Page (PRJ-01)',
     },
   },
   {
@@ -825,6 +850,157 @@ export const PROJECTS = [
       location: 'Windows 11 · GitHub',
       date: '2026',
       badge: {en: 'PRJ-03 · Flagship Build', hi: 'PRJ-03 · Flagship Build'},
+    },
+  },
+  {
+    id: 'PRJ-04',
+    featured: false,
+    category: {
+      en: 'AI-Native Programming Language & Compiler (V1 Prototype)',
+      hi: 'AI-Native Programming Language & Compiler (V1 Prototype)',
+    },
+    title: 'VERITY',
+    tagline: {
+      en: 'Truth in code: strict checking, clear errors, no silent failures.',
+      hi: 'Truth in code: strict checking, clear errors, no silent failures.',
+    },
+    description: {
+      en: 'Experimental AI-native programming language and compiler prototype with a working end-to-end pipeline: source (.vty) → lexer → parser → strict type checker → LLVM IR → native executable → tests. Rejects invalid programs early and outputs structured JSON diagnostics for coding agents.',
+      hi: 'Ek experimental AI-native programming language aur compiler prototype jo .vty source se lekar lexer, parser, strict type checker, LLVM IR, aur native executable tak end-to-end kaam karta hai. Invalid code ko pehle hi reject karta hai aur coding agents ke liye clean JSON errors deta hai.',
+    },
+    overview: {
+      en: 'VERITY is a V1 experimental prototype language and compiler designed to reject invalid programs early and emit structured, machine-readable JSON diagnostics (such as E_TYPE_MISMATCH) before LLVM IR codegen. Built with Python 3.10+, Clang/LLVM via clang-tool-chain, llvmlite, pytest, and zccache.',
+      hi: 'VERITY ek V1 experimental programming language aur compiler prototype hai jo invalid programs ko LLVM IR codegen se pehle hi reject karta hai aur coding agents ke liye structured JSON diagnostics (jaise E_TYPE_MISMATCH) deta hai. Isme Python 3.10+, Clang/LLVM, llvmlite, pytest, aur zccache use hua hai.',
+    },
+    stack: ['Python 3.10+', 'Clang/LLVM', 'llvmlite', 'pytest', 'zccache'],
+    year: '2026',
+    status: {
+      en: 'V1 Experimental Prototype',
+      hi: 'V1 Experimental Prototype',
+    },
+    githubUrl: 'https://github.com/siddharth2580/VERITY',
+    screenshotSrc: '/images/verity-diagnostic.png',
+    displayDomain: 'github.com/siddharth2580/VERITY',
+    verityDossier: {
+      pipeline: [
+        'source (.vty)',
+        'lexer',
+        'parser',
+        'strict type checker',
+        'LLVM IR',
+        'native executable',
+        'tests',
+      ],
+      keyDocs: [
+        {
+          label: 'LANGUAGE_SPEC.md',
+          href: 'https://github.com/siddharth2580/VERITY/blob/main/LANGUAGE_SPEC.md',
+          note: {en: 'Language syntax and types', hi: 'Language syntax aur types'},
+        },
+        {
+          label: 'AGENTS.md',
+          href: 'https://github.com/siddharth2580/VERITY/blob/main/AGENTS.md',
+          note: {en: 'Instructions for coding agents', hi: 'Coding agents ke liye instructions'},
+        },
+        {
+          label: 'docs/architecture.md',
+          href: 'https://github.com/siddharth2580/VERITY/blob/main/docs/architecture.md',
+          note: {en: 'Compiler pipeline overview', hi: 'Compiler pipeline overview'},
+        },
+        {
+          label: 'docs/limits.md',
+          href: 'https://github.com/siddharth2580/VERITY/blob/main/docs/limits.md',
+          note: {en: 'Known V1 limitations', hi: 'Known V1 limitations'},
+        },
+      ],
+      quickStartCommands: [
+        'py -m src.cli check examples/hello.vty --format json',
+        'py -m src.cli check examples/invalid_type.vty --format json',
+        'py -m src.cli build examples/safe_divide.vty',
+        '.\\examples\\safe_divide.exe',
+        'py -m pytest tests -q',
+      ],
+      outOfScope: {
+        en: 'Ownership, GC, concurrency, generics, imports, optimizer, WASM, formal verification.',
+        hi: 'Ownership, GC, concurrency, generics, imports, optimizer, WASM, formal verification.',
+      },
+      gallery: [
+        {
+          id: 'verity-diag',
+          src: '/images/verity-diagnostic.png',
+          title: {
+            en: 'JSON Error Diagnostic (E_TYPE_MISMATCH)',
+            hi: 'JSON Error Diagnostic (E_TYPE_MISMATCH)',
+          },
+          caption: {
+            en: 'Machine-readable diagnostic emitted by check --format json before LLVM codegen.',
+            hi: 'LLVM codegen se pehle check --format json se nikla machine-readable diagnostic.',
+          },
+          fallbackKind: 'diagnostic',
+        },
+        {
+          id: 'verity-tests',
+          src: '/images/verity-tests.png',
+          title: {
+            en: 'Test Suite & Exit Code Check',
+            hi: 'Test Suite Aur Exit Code Check',
+          },
+          caption: {
+            en: 'Native executable exit code 5 from safe_divide.exe and 24 passed in 1.74s via pytest.',
+            hi: 'safe_divide.exe se exit code 5 aur pytest mein 24 passed in 1.74s.',
+          },
+          fallbackKind: 'tests',
+        },
+        {
+          id: 'verity-code',
+          src: '/images/verity-code.png',
+          title: {
+            en: 'Sample .vty Source Snippet',
+            hi: 'Sample .vty Source Snippet',
+          },
+          caption: {
+            en: 'Strict types with explicit require and assert checks in examples/safe_divide.vty.',
+            hi: 'examples/safe_divide.vty mein strict types, require aur assert checks.',
+          },
+          fallbackKind: 'code',
+        },
+      ],
+    },
+    highlights: [
+      {
+        en: 'End-to-end V1 pipeline compiling .vty source through lexer, parser, strict type checker, and LLVM IR into a native executable.',
+        hi: '.vty source ko lexer, parser, strict type checker, aur LLVM IR ke zariye native executable mein compile karta hai.',
+      },
+      {
+        en: 'Rejects invalid programs early and emits structured JSON diagnostics (e.g., E_TYPE_MISMATCH) for coding agents.',
+        hi: 'Invalid programs ko pehle hi reject karta hai aur coding agents ke liye structured JSON diagnostics deta hai.',
+      },
+      {
+        en: 'Includes pytest coverage across lexer, parser, type checker, codegen, negative tests, properties, and end-to-end execution.',
+        hi: 'Lexer, parser, type checker, codegen, negative, property, aur run tests ke liye pytest suite.',
+      },
+      {
+        en: 'Documented honestly with LANGUAGE_SPEC.md, AGENTS.md, docs/architecture.md, and docs/limits.md.',
+        hi: 'LANGUAGE_SPEC.md, AGENTS.md, docs/architecture.md, aur docs/limits.md ke saath saaf documentation.',
+      },
+    ],
+    media: {
+      id: 'prj-04-preview',
+      type: 'image',
+      src: '/images/verity-diagnostic.png',
+      title: {
+        en: 'VERITY — V1 Experimental Compiler Prototype (PRJ-04)',
+        hi: 'VERITY — V1 Experimental Compiler Prototype (PRJ-04)',
+      },
+      caption: {
+        en: 'Strict checking, clear JSON diagnostics, and native LLVM compilation from .vty source.',
+        hi: '.vty source se strict checking, clear JSON diagnostics, aur native LLVM compilation.',
+      },
+      category: 'AI-Native Programming Language & Compiler (V1 Prototype)',
+      country: 'Siddharth Production',
+      location: 'GitHub · V1 Prototype',
+      date: '2026',
+      badge: {en: 'PRJ-04 · V1 Prototype', hi: 'PRJ-04 · V1 Prototype'},
     },
   },
   {
@@ -1362,8 +1538,8 @@ export const ABOUT_STORY = {
       hi: 'Siddharth Production ek personal digital archive aur studio hai jo banaye gaye projects, padhai ke milestones, aur explore ki gayi jagahon ko ek saath laata hai—bina kisi ek label mein bandhe.',
     },
     {
-      en: 'Everything shown here reflects active, verified work: HinglishTube (PRJ-02), a YouTube-to-study-notes web application built by Siddharth Sharma; Smriti (PRJ-03), an open-source Windows 11 desktop AI assistant; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
-      hi: 'Yahan jo bhi dikhta hai woh sab real aur active hai: HinglishTube (PRJ-02), Siddharth Sharma dwara banaya gaya YouTube-to-study-notes app; Smriti (PRJ-03), ek open-source Windows 11 desktop AI assistant; Startup Landing Page (PRJ-01); Chandigarh University mein MCA, AccioJob par ongoing MERN & GenAI training, aur Outskill va Udemy certificates; saath mein ek multi-country visual gallery.',
+      en: 'Everything shown here reflects active, verified work: Smriti (PRJ-03), an open-source Windows 11 desktop AI assistant; VERITY (PRJ-04), a V1 experimental programming language and compiler prototype; HinglishTube (PRJ-02), a YouTube-to-study-notes web application; Startup Landing Page (PRJ-01); academic milestones through MCA at Chandigarh University, ongoing MERN & GenAI training at AccioJob, and verified Outskill & Udemy credentials; plus a multi-country visual gallery.',
+      hi: 'Yahan jo bhi dikhta hai woh sab real aur active hai: Smriti (PRJ-03), Windows 11 desktop AI assistant; VERITY (PRJ-04), ek V1 experimental programming language aur compiler prototype; HinglishTube (PRJ-02), YouTube-to-study-notes web app; Startup Landing Page (PRJ-01); Chandigarh University mein MCA, AccioJob par ongoing MERN & GenAI training, aur Outskill va Udemy certificates; saath mein ek multi-country visual gallery.',
     },
   ],
 };
@@ -1414,8 +1590,8 @@ export const UNIVERSE_PILLARS = [
     index: '01',
     title: {en: 'Active Builds', hi: 'Active Builds'},
     detail: {
-      en: 'Featuring Smriti (PRJ-03), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01), each with open GitHub repositories.',
-      hi: 'Smriti (PRJ-03), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01)—har ek open GitHub repository ke saath.',
+      en: 'Featuring Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02), and Startup Landing Page (PRJ-01), each with open GitHub repositories.',
+      hi: 'Smriti (PRJ-03), VERITY (PRJ-04), HinglishTube (PRJ-02), aur Startup Landing Page (PRJ-01)—har ek open GitHub repository ke saath.',
     },
     to: '/projects',
     ctaLabel: {en: 'Open Projects', hi: 'Projects Kholein'},
@@ -1464,6 +1640,10 @@ export const FOOTER_DATA = {
     {
       label: {en: 'Smriti', hi: 'Smriti'},
       href: 'https://github.com/siddharth2580/smriti',
+    },
+    {
+      label: {en: 'VERITY', hi: 'VERITY'},
+      href: 'https://github.com/siddharth2580/VERITY',
     },
     {
       label: {en: 'HinglishTube', hi: 'HinglishTube'},

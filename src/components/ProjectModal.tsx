@@ -1,10 +1,68 @@
-import {ArrowUpRight, Check, Globe, ShieldCheck, Square, Terminal, X} from 'lucide-react';
+import {ArrowUpRight, Check, FileCode2, Globe, ShieldCheck, Square, Terminal, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {useEffect, useState} from 'react';
 import {useLanguage} from '../context/LanguageContext';
-import {UI_COPY, type ProjectItem} from '../data/universeData';
+import {UI_COPY, type ProjectItem, type VerityGalleryItem} from '../data/universeData';
 import {BrowserMockupFrame} from './BrowserMockupFrame';
 import {SmritiMockupFrame} from './SmritiMockupFrame';
+import {VerityMockupFrame} from './VerityMockupFrame';
+
+function VerityGalleryCard({item}: {item: VerityGalleryItem}) {
+  const {t} = useLanguage();
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [item.src]);
+
+  return (
+    <figure className="flex flex-col overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-secondary)]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D0E11]">
+        {!failed ? (
+          <img
+            src={item.src}
+            alt={t(item.title)}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-contain"
+          />
+        ) : item.fallbackKind === 'diagnostic' ? (
+          <div className="flex h-full w-full flex-col justify-center p-4 font-mono-editorial text-[10px] leading-relaxed text-white/85">
+            <span className="text-[#F87171]">E_TYPE_MISMATCH</span>
+            <span className="mt-1 text-white/60">examples/invalid_type.vty:2</span>
+            <span className="mt-1.5 text-white/80">Expected Int, got Bool</span>
+          </div>
+        ) : item.fallbackKind === 'tests' ? (
+          <div className="flex h-full w-full flex-col justify-center p-4 font-mono-editorial text-[10px] leading-relaxed text-white/85">
+            <span className="text-white/60">$ .\examples\safe_divide.exe</span>
+            <span className="mt-0.5 text-[#E5C07B]">Exit code: 5</span>
+            <span className="mt-2 text-[#98C379]">24 passed in 1.74s</span>
+          </div>
+        ) : (
+          <div className="flex h-full w-full flex-col justify-center p-4 font-mono-editorial text-[10px] leading-relaxed text-white/85 whitespace-pre overflow-x-auto">
+            <span className="text-[#E06C75]">fn</span>{' '}
+            <span className="text-[#61AFEF]">safe_divide</span>(a, b) {'{'}{'\n'}
+            {'  '}
+            <span className="text-[#E06C75]">require</span> b != 0;{'\n'}
+            {'  '}
+            <span className="text-[#E06C75]">return</span> a / b;{'\n'}
+            {'}'}
+          </div>
+        )}
+      </div>
+      <figcaption className="flex-1 p-3.5">
+        <p className="font-serif-editorial text-sm font-semibold text-[var(--text-primary)]">
+          {t(item.title)}
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+          {t(item.caption)}
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -85,6 +143,17 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 <SmritiMockupFrame
                   screenshotSrc={project.screenshotSrc || project.media.src}
                   addressLabel={project.displayDomain || 'github.com/siddharth2580/smriti'}
+                  repoUrl={project.githubUrl}
+                  alt={project.title}
+                  badgeText={t(project.media.badge)}
+                  aspectClass="aspect-[16/9]"
+                />
+              </div>
+            ) : project.verityDossier ? (
+              <div className="border-b border-[var(--border-hairline)] bg-[#121215] p-4 sm:p-6 md:p-7">
+                <VerityMockupFrame
+                  screenshotSrc={project.screenshotSrc || project.media.src}
+                  addressLabel={project.displayDomain || 'github.com/siddharth2580/VERITY'}
                   repoUrl={project.githubUrl}
                   alt={project.title}
                   badgeText={t(project.media.badge)}
@@ -391,8 +460,95 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 </>
               )}
 
+              {/* Structured VERITY Dossier (Pipeline, Gallery, Quick Start, Key Docs, Out of Scope) */}
+              {project.verityDossier && (
+                <>
+                  {/* Compiler Pipeline */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.pipelineHeading)}
+                    </h3>
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono-editorial text-xs">
+                      {project.verityDossier.pipeline.map((step, i) => (
+                        <span key={step} className="inline-flex items-center gap-2">
+                          <span className="border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--text-primary)]">
+                            {step}
+                          </span>
+                          {i < project.verityDossier!.pipeline.length - 1 && (
+                            <span aria-hidden="true" className="text-[var(--brand-primary)]">
+                              →
+                            </span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Optional Screenshot Gallery */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.screenshotsHeading)}
+                    </h3>
+                    <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      {project.verityDossier.gallery.map((item) => (
+                        <VerityGalleryCard key={item.id} item={item} />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Quick Start Commands */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.quickStartHeading)}
+                    </h3>
+                    <pre className="mt-3.5 overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-4 font-mono-editorial text-xs leading-relaxed text-[var(--text-primary)]">
+                      <code>{project.verityDossier.quickStartCommands.join('\n')}</code>
+                    </pre>
+                  </div>
+
+                  {/* Key Docs */}
+                  <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+                    <h3 className="font-mono-editorial text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                      {t(UI_COPY.modal.keyDocsHeading)}
+                    </h3>
+                    <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {project.verityDossier.keyDocs.map((doc) => (
+                        <a
+                          key={doc.label}
+                          href={doc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="focus-editorial group flex items-center justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] px-4 py-3 transition-colors hover:border-[var(--brand-primary)]"
+                        >
+                          <div className="min-w-0">
+                            <p className="flex items-center gap-2 font-mono-editorial text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">
+                              <FileCode2 className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                              <span className="truncate">{doc.label}</span>
+                            </p>
+                            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                              {t(doc.note)}
+                            </p>
+                          </div>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--brand-primary)]" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Out of Scope (Honest V1 Note) */}
+                  <div className="mt-7 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-5">
+                    <h3 className="font-mono-editorial text-[11px] font-medium tracking-[0.14em] text-[var(--brand-primary)] uppercase">
+                      {t(UI_COPY.modal.outOfScopeHeading)}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {t(project.verityDossier.outOfScope)}
+                    </p>
+                  </div>
+                </>
+              )}
+
               {/* Standalone Privacy Note (for projects without full dossier) */}
-              {!project.dossier && !project.smritiDossier && project.privacyNote && (
+              {!project.dossier && !project.smritiDossier && !project.verityDossier && project.privacyNote && (
                 <div className="mt-7 border border-[var(--border-hairline)] bg-[var(--bg-secondary)] p-5">
                   <div className="flex items-start gap-3">
                     <ShieldCheck

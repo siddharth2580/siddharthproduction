@@ -68,7 +68,7 @@ export function SearchOverlay({
         group: 'Pages',
         label: `${t(UI_COPY.nav.projects)} — ${t(UI_COPY.projectsPage.title)}`,
         detail: 'Route: /projects',
-        keywords: 'projects builds hinglishtube smriti startup landing page windows desktop assistant python',
+        keywords: 'projects builds smriti verity hinglishtube startup landing page windows desktop assistant compiler llvm vty pytest python',
         action: () => {
           navigate('/projects');
           onClose();
