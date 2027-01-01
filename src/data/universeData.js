@@ -209,7 +209,7 @@
 
 /**
  * @typedef {Object} SocialLinkItem
- * @property {'github' | 'instagram' | 'reddit' | 'threads' | 'x'} id
+ * @property {'github' | 'instagram' | 'threads'} id
  * @property {string} label
  * @property {string} handle
  * @property {string} href
@@ -434,22 +434,10 @@ export const SOCIAL_LINKS = [
     href: 'https://www.instagram.com/thesiddharth.in/',
   },
   {
-    id: 'reddit',
-    label: 'Reddit',
-    handle: 'u/siddharthsharma01',
-    href: 'https://www.reddit.com/user/siddharthsharma01/',
-  },
-  {
     id: 'threads',
     label: 'Threads',
     handle: '@thesiddharth.in',
     href: 'https://www.threads.com/@thesiddharth.in',
-  },
-  {
-    id: 'x',
-    label: 'X (Twitter)',
-    handle: '@siddharth_in',
-    href: 'https://x.com/siddharth_in',
   },
 ];
 

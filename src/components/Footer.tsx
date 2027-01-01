@@ -41,30 +41,6 @@ function SocialIcon({id}: {id: SocialLinkItem['id']}) {
           <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
         </svg>
       );
-    case 'reddit':
-      return (
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          <circle cx="12" cy="14" r="7" />
-          <path d="M12 7 14 3l4 1" />
-          <circle cx="19" cy="4" r="1.2" />
-          <circle cx="9.5" cy="13.5" r="0.9" fill="currentColor" stroke="none" />
-          <circle cx="14.5" cy="13.5" r="0.9" fill="currentColor" stroke="none" />
-          <path d="M9.5 16.5c.7.7 1.6 1 2.5 1s1.8-.3 2.5-1" />
-          <path d="M5.2 12.2a1.7 1.7 0 1 1 1.6-2.9" />
-          <path d="M18.8 12.2a1.7 1.7 0 1 0-1.6-2.9" />
-        </svg>
-      );
     case 'threads':
       return (
         <svg
@@ -82,19 +58,6 @@ function SocialIcon({id}: {id: SocialLinkItem['id']}) {
           <path d="M19 12a7 7 0 1 0-3.2 5.9" />
           <path d="M16 12c0-2.8-1.6-4.5-4-4.5-2.1 0-3.5 1.2-3.5 2.7 0 1.7 1.4 2.6 3.5 2.6 1.8 0 3.2.7 3.2 2.2 0 1.4-1.3 2.5-3.2 2.5-2 0-3.5-1.1-3.5-2.7" />
           <path d="M16 12v1.2a2.8 2.8 0 0 0 2.8 2.8" />
-        </svg>
-      );
-    case 'x':
-      return (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       );
   }

@@ -52,6 +52,4 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Chrome Extension APIs. Hosted on
 - **Website:** https://siddharthproduction.vercel.app/
 - **GitHub:** https://github.com/siddharth2580
 - **Instagram:** https://www.instagram.com/thesiddharth.in/
-- **Reddit:** https://www.reddit.com/user/siddharthsharma01/
 - **Threads:** https://www.threads.com/@thesiddharth.in
-- **X (Twitter):** https://x.com/siddharth_in
